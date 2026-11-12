@@ -10,16 +10,13 @@ return new class extends Migration {
         Schema::create('sewas', function (Blueprint $table) {
             $table->id('id_sewa');
 
-            // Relasi dengan pengajuan sewa
             $table->unsignedBigInteger('id_pengajuan_sewa')->unique();
 
-            // Informasi penyewaan
             $table->date('tanggal_mulai');
             $table->date('tanggal_selesai');
             $table->unsignedSmallInteger('durasi_bulan');
             $table->decimal('harga_per_bulan', 12, 2);
 
-            // Status penyewaan
             $table->enum('status_sewa', [
                 'menunggu_pembayaran',
                 'menunggu_mulai',
@@ -30,7 +27,6 @@ return new class extends Migration {
 
             $table->text('catatan')->nullable();
 
-            // Foreign Key
             $table->foreign('id_pengajuan_sewa')
                 ->references('id_pengajuan_sewa')
                 ->on('pengajuan_sewas')
