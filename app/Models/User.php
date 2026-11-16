@@ -7,7 +7,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-
 class User extends Authenticatable
 {
     use HasFactory, Notifiable;
@@ -76,5 +75,42 @@ class User extends Authenticatable
             'id'
         );
     }
+
+    public function pembayaranDiverifikasi(): HasMany
+    {
+        return $this->hasMany(
+            Pembayaran::class,
+            'diverifikasi_oleh',
+            'id'
+        );
+    }
+
+    public function pengumumans(): HasMany
+    {
+        return $this->hasMany(
+            Pengumuman::class,
+            'dibuat_oleh',
+            'id'
+        );
+    }
+
+    public function keluhanDikirim(): HasMany
+    {
+        return $this->hasMany(
+            Keluhan::class,
+            'id_user',
+            'id'
+        );
+    }
+
+    public function keluhanDitanggapi(): HasMany
+    {
+        return $this->hasMany(
+            Keluhan::class,
+            'ditanggapi_oleh',
+            'id'
+        );
+    }
+
 
 }
