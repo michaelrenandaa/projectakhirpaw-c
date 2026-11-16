@@ -48,4 +48,13 @@ class Sewa extends Model
             'id_sewa'
         );
     }
+
+    public function keluhans(): HasMany
+    {
+        return $this->hasMany(
+            Keluhan::class,
+            'id_sewa',
+            'id_sewa'
+        );
+    }
 }
