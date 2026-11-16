@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Kamar extends Model
 {
@@ -29,4 +30,24 @@ class Kamar extends Model
             'id_fasilitas'
         )->withTimestamps();
     }
+
+
+    public function pengajuanSurveis(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSurvei::class,
+            'id_kamar',
+            'id_kamar'
+        );
+    }
+
+    public function pengajuanSewas(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSewa::class,
+            'id_kamar',
+            'id_kamar'
+        );
+    }
+
 }

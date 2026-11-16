@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class User extends Authenticatable
 {
@@ -38,4 +39,42 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Role::class, 'id_role', 'id_role');
     }
+
+
+    public function pengajuanSurveis(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSurvei::class,
+            'id_user',
+            'id'
+        );
+    }
+
+    public function pengajuanSewas(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSewa::class,
+            'id_user',
+            'id'
+        );
+    }
+
+    public function memprosesSurveis(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSurvei::class,
+            'diproses_oleh',
+            'id'
+        );
+    }
+
+    public function memprosesPengajuanSewas(): HasMany
+    {
+        return $this->hasMany(
+            PengajuanSewa::class,
+            'diproses_oleh',
+            'id'
+        );
+    }
+
 }
