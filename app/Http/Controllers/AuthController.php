@@ -23,12 +23,19 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
+
     public function login(Request $request): RedirectResponse
     {
-        $credentials = $request->validate([
+        $validated = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
+            'role' => ['required', 'in:pemilik_kos,penghuni'],
         ]);
+
+        $credentials = [
+            'email' => $validated['email'],
+            'password' => $validated['password'],
+        ];
 
         if (
             !Auth::attempt(
@@ -40,12 +47,25 @@ class AuthController extends Controller
                 ->withErrors([
                     'email' => 'Email atau password salah.',
                 ])
-                ->onlyInput('email');
+                ->onlyInput('email', 'role');
         }
 
         $request->session()->regenerate();
 
         $role = Auth::user()->role?->nama_role;
+
+        if ($role !== $validated['role']) {
+            Auth::logout();
+
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return back()
+                ->withErrors([
+                    'role' => 'Jenis akun tidak sesuai dengan akun ini.',
+                ])
+                ->withInput($request->only('email', 'role'));
+        }
 
         if ($role === 'pemilik_kos') {
             return redirect()->route('pemilik.dashboard');
@@ -56,13 +76,14 @@ class AuthController extends Controller
         }
 
         Auth::logout();
+
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return back()->withErrors([
-            'email' => 'Role akun tidak dikenali.',
-        ]);
+        return redirect()->route('login')
+            ->withErrors(['email' => 'Role akun tidak dikenali.']);
     }
+
 
     public function register(Request $request): RedirectResponse
     {
