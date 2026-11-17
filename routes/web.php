@@ -38,6 +38,22 @@ Route::middleware('auth')->group(function () {
 
 });
 
+
 Route::get('/', function () {
-    return redirect()->route('login');
+    if (!auth()->check()) {
+        return redirect()->route('login');
+    }
+
+    $role = auth()->user()->role?->nama_role;
+
+    if ($role === 'pemilik_kos') {
+        return redirect()->route('pemilik.dashboard');
+    }
+
+    if ($role === 'penghuni') {
+        return redirect()->route('penghuni.dashboard');
+    }
+
+    abort(403, 'Role pengguna tidak dikenali.');
 });
+
