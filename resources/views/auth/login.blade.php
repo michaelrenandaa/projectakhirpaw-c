@@ -1,11 +1,7 @@
 @extends('layouts.auth')
-
 @section('title', 'Login')
-
 @section('image-title', 'Selamat Datang Kembali!')
-
 @section('image-description', 'Masuk ke akun Kost Harmoni dan nikmati kemudahan dalam mengelola kebutuhan tempat tinggalmu.')
-
 @section('content')
 
     <div class="logo">
