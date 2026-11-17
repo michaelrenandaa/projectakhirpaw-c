@@ -25,7 +25,7 @@
     }
     body {
         min-height: 100vh;
-        font-family: "DM Sans", Arial, sans-serif;
+        font-family: "Poppins", Arial, sans-serif;
         color: var(--auth-text);
         background: var(--auth-page);
     }
