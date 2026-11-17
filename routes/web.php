@@ -37,3 +37,7 @@ Route::middleware('auth')->group(function () {
         ->name('penghuni.dashboard');
 
 });
+
+Route::get('/', function () {
+    return redirect()->route('login');
+});
