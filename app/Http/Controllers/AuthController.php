@@ -23,7 +23,6 @@ class AuthController extends Controller
         return view('auth.register');
     }
 
-
     public function login(Request $request): RedirectResponse
     {
         $validated = $request->validate([
@@ -83,7 +82,6 @@ class AuthController extends Controller
         return redirect()->route('login')
             ->withErrors(['email' => 'Role akun tidak dikenali.']);
     }
-
 
     public function register(Request $request): RedirectResponse
     {
