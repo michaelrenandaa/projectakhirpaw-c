@@ -1,0 +1,40 @@
+    :root {
+        --auth-page: #f3f5f7;
+        --auth-surface: #ffffff;
+        --auth-primary: #34495e;
+        --auth-primary-hover: #40596f;
+        --auth-accent: #71869a;
+        --auth-text: #303a43;
+        --auth-muted: #89939d;
+        --auth-border: #e2e7ec;
+        --auth-soft: #edf1f5;
+        --auth-danger-bg: #fceaea;
+        --auth-danger: #a94747;
+        --auth-success-bg: #e8eee9;
+        --auth-success: #506b57;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+    html {
+        min-height: 100%;
+        scroll-behavior: smooth;
+    }
+    body {
+        min-height: 100vh;
+        font-family: "Poppins", Arial, sans-serif;
+        color: var(--auth-text);
+        background: var(--auth-page);
+    }
+    input,
+    select,
+    textarea,
+    button {
+        font: inherit;
+    }
+    a {
+        color: inherit;
+    }
