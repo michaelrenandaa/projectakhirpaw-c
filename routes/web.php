@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardPemilikController;
 use App\Http\Controllers\PengajuanSurveiController;
+use App\Http\Controllers\PengajuanSewaController;
 
 Route::middleware('guest')->group(function () {
 
@@ -56,6 +57,15 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 
         Route::put('/pengajuan-survei/{pengajuanSurvei}', [PengajuanSurveiController::class, 'update'])
             ->name('pengajuan-survei.update');
+
+        Route::get('/pengajuan-sewa', [PengajuanSewaController::class, 'index'])
+            ->name('pengajuan-sewa.index');
+
+        Route::get('/pengajuan-sewa/{pengajuanSewa}', [PengajuanSewaController::class, 'show'])
+            ->name('pengajuan-sewa.show');
+
+        Route::put('/pengajuan-sewa/{pengajuanSewa}', [PengajuanSewaController::class, 'update'])
+            ->name('pengajuan-sewa.update');
 
     });
 
