@@ -1,0 +1,50 @@
+.rental-tenant {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+.rental-tenant small {
+    color: var(--muted);
+    font-size: 12px;
+}
+.rental-status-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+.rental-status-heading h3 {
+    color: var(--text);
+    margin-bottom: 6px;
+}
+.rental-status-heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+.rental-note {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 10px;
+}
+.invoice-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 18px;
+    background: #f1f3f5;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    margin-top: 12px;
+}
+.invoice-detail > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.invoice-detail small {
+    color: var(--muted);
+}
+.invoice-detail strong {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
