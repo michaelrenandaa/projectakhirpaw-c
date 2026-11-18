@@ -21,6 +21,7 @@ Route::middleware('guest')->group(function () {
 
 });
 
+
 Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
@@ -40,6 +41,23 @@ Route::middleware('auth')->group(function () {
         ->name('penghuni.dashboard');
 
 });
+
+
+Route::middleware(['auth', 'role:pemilik_kos'])
+    ->prefix('pemilik')
+    ->name('pemilik.')
+    ->group(function () {
+
+        Route::get('/pengajuan-survei', [PengajuanSurveiController::class, 'index'])
+            ->name('pengajuan-survei.index');
+
+        Route::get('/pengajuan-survei/{pengajuanSurvei}', [PengajuanSurveiController::class, 'show'])
+            ->name('pengajuan-survei.show');
+
+        Route::put('/pengajuan-survei/{pengajuanSurvei}', [PengajuanSurveiController::class, 'update'])
+            ->name('pengajuan-survei.update');
+
+    });
 
 
 Route::get('/', function () {
