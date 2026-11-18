@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardPemilikController;
+use App\Http\Controllers\KamarController;
 
 Route::middleware('guest')->group(function () {
 
@@ -59,3 +60,11 @@ Route::get('/', function () {
     abort(403, 'Role pengguna tidak dikenali.');
 });
 
+Route::middleware(['auth', 'role:pemilik_kos'])
+    ->prefix('pemilik')
+    ->name('pemilik.')
+    ->group(function () {
+
+        Route::resource('kamar', KamarController::class);
+
+    });
