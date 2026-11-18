@@ -25,7 +25,7 @@ Route::middleware('auth')->group(function () {
         ->name('logout');
 
     Route::get('/dashboard/pemilik', function () {
-        return 'Dashboard Pemilik Kos';
+        return view('pemilik.dashboard');
     })
         ->middleware('role:pemilik_kos')
         ->name('pemilik.dashboard');
