@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardPemilikController;
 use App\Http\Controllers\PengajuanSurveiController;
 use App\Http\Controllers\PengajuanSewaController;
+use App\Http\Controllers\PembayaranController;
 
 Route::middleware('guest')->group(function () {
 
@@ -66,6 +67,15 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 
         Route::put('/pengajuan-sewa/{pengajuanSewa}', [PengajuanSewaController::class, 'update'])
             ->name('pengajuan-sewa.update');
+
+        Route::get('/pembayaran', [PembayaranController::class, 'index'])
+            ->name('pembayaran.index');
+
+        Route::get('/pembayaran/{pembayaran}', [PembayaranController::class, 'show'])
+            ->name('pembayaran.show');
+
+        Route::put('/pembayaran/{pembayaran}', [PembayaranController::class, 'update'])
+            ->name('pembayaran.update');
 
     });
 
