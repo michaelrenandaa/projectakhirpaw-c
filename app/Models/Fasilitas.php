@@ -29,4 +29,10 @@ class Fasilitas extends Model
             'id_kamar'
         )->withTimestamps();
     }
+
+    public function getRouteKeyName(): string
+    {
+        return 'id_fasilitas';
+        }
+
 }

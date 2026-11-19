@@ -3,10 +3,12 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardPemilikController;
+use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PengajuanSurveiController;
 use App\Http\Controllers\PengajuanSewaController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
+use App\Http\Controllers\FasilitasController;
 
 Route::middleware('guest')->group(function () {
 
@@ -50,6 +52,13 @@ Route::middleware(['auth', 'role:pemilik_kos'])
     ->prefix('pemilik')
     ->name('pemilik.')
     ->group(function () {
+
+         Route::resource('kamar', KamarController::class);
+
+         Route::resource('fasilitas', FasilitasController::class)
+            ->parameters([
+                'fasilitas' => 'fasilitas'
+            ]);
 
         Route::get('/pengajuan-survei', [PengajuanSurveiController::class, 'index'])
             ->name('pengajuan-survei.index');

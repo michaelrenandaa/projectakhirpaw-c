@@ -1,0 +1,29 @@
+.room-image {
+    width: 65px;
+    height: 55px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+.detail-image {
+    width: 100%;
+    max-height: 330px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+.detail-grid small {
+    color: var(--muted);
+}
+.detail-grid strong {
+    color: var(--text);
+    overflow-wrap: anywhere;
+}
