@@ -7,6 +7,7 @@ use App\Http\Controllers\KamarController;
 use App\Http\Controllers\PengajuanSurveiController;
 use App\Http\Controllers\PengajuanSewaController;
 use App\Http\Controllers\PembayaranController;
+use App\Http\Controllers\PengumumanController;
 
 Route::middleware('guest')->group(function () {
 
@@ -80,6 +81,8 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 
         Route::put('/pembayaran/{pembayaran}', [PembayaranController::class, 'update'])
             ->name('pembayaran.update');
+
+        Route::resource('pengumuman', PengumumanController::class);
 
     });
 
