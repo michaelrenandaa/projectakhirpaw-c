@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardPemilikController;
 use App\Http\Controllers\KamarController;
+use App\Http\Controllers\PengajuanSurveiController;
+use App\Http\Controllers\PengajuanSewaController;
+use App\Http\Controllers\PembayaranController;
 
 Route::middleware('guest')->group(function () {
 
@@ -20,6 +23,7 @@ Route::middleware('guest')->group(function () {
         ->name('register.process');
 
 });
+
 
 Route::middleware('auth')->group(function () {
 
@@ -42,6 +46,44 @@ Route::middleware('auth')->group(function () {
 });
 
 
+Route::middleware(['auth', 'role:pemilik_kos'])
+    ->prefix('pemilik')
+    ->name('pemilik.')
+    ->group(function () {
+
+         Route::resource('kamar', KamarController::class);
+
+
+        Route::get('/pengajuan-survei', [PengajuanSurveiController::class, 'index'])
+            ->name('pengajuan-survei.index');
+
+        Route::get('/pengajuan-survei/{pengajuanSurvei}', [PengajuanSurveiController::class, 'show'])
+            ->name('pengajuan-survei.show');
+
+        Route::put('/pengajuan-survei/{pengajuanSurvei}', [PengajuanSurveiController::class, 'update'])
+            ->name('pengajuan-survei.update');
+
+        Route::get('/pengajuan-sewa', [PengajuanSewaController::class, 'index'])
+            ->name('pengajuan-sewa.index');
+
+        Route::get('/pengajuan-sewa/{pengajuanSewa}', [PengajuanSewaController::class, 'show'])
+            ->name('pengajuan-sewa.show');
+
+        Route::put('/pengajuan-sewa/{pengajuanSewa}', [PengajuanSewaController::class, 'update'])
+            ->name('pengajuan-sewa.update');
+
+        Route::get('/pembayaran', [PembayaranController::class, 'index'])
+            ->name('pembayaran.index');
+
+        Route::get('/pembayaran/{pembayaran}', [PembayaranController::class, 'show'])
+            ->name('pembayaran.show');
+
+        Route::put('/pembayaran/{pembayaran}', [PembayaranController::class, 'update'])
+            ->name('pembayaran.update');
+
+    });
+
+
 Route::get('/', function () {
     if (!auth()->check()) {
         return redirect()->route('login');
@@ -59,12 +101,3 @@ Route::get('/', function () {
 
     abort(403, 'Role pengguna tidak dikenali.');
 });
-
-Route::middleware(['auth', 'role:pemilik_kos'])
-    ->prefix('pemilik')
-    ->name('pemilik.')
-    ->group(function () {
-
-        Route::resource('kamar', KamarController::class);
-
-    });
