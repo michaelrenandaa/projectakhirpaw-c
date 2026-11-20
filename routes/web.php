@@ -93,20 +93,8 @@ Route::middleware(['auth', 'role:pemilik_kos'])
     });
 
 
-Route::get('/', function () {
-    if (!auth()->check()) {
-        return redirect()->route('login');
-    }
+Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
-    $role = auth()->user()->role?->nama_role;
-
-    if ($role === 'pemilik_kos') {
-        return redirect()->route('pemilik.dashboard');
-    }
-
-    if ($role === 'penghuni') {
-        return redirect()->route('penghuni.dashboard');
-    }
-
-    abort(403, 'Role pengguna tidak dikenali.');
+    Route::get('/penghuni/informasi-kamar', [InformasiKamarController::class, 'index'])
+        ->name('penghuni.informasi-kamar');
 });
