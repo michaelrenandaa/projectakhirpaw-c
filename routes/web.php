@@ -10,6 +10,7 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\InformasiKamarController;
+use App\Http\Controllers\PenghuniKeluhanController;
 use App\Http\Controllers\KeluhanController;
 use App\Http\Controllers\PenghuniPengumumanController;
 
@@ -28,7 +29,6 @@ Route::middleware('guest')->group(function () {
         ->name('register.process');
 
 });
-
 
 Route::middleware('auth')->group(function () {
 
@@ -103,7 +103,19 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
     Route::get('/penghuni/informasi-kamar', [InformasiKamarController::class, 'index'])
         ->name('penghuni.informasi-kamar');
 
-    Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
+    Route::get('/penghuni/keluhan', [PenghuniKeluhanController::class, 'index'])
+        ->name('penghuni.keluhan.index');
+
+    Route::get('/penghuni/keluhan/create', [PenghuniKeluhanController::class, 'create'])
+        ->name('penghuni.keluhan.create');
+
+    Route::post('/penghuni/keluhan', [PenghuniKeluhanController::class, 'store'])
+        ->name('penghuni.keluhan.store');
+
+    Route::get('/penghuni/keluhan/{keluhan}', [PenghuniKeluhanController::class, 'show'])
+        ->name('penghuni.keluhan.show');
+
+        Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
     ->name('penghuni.pengumuman.index');
 
     Route::get('/penghuni/pengumuman/{pengumuman}', [PenghuniPengumumanController::class, 'show'])
