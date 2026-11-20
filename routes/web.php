@@ -9,6 +9,7 @@ use App\Http\Controllers\PengajuanSewaController;
 use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\FasilitasController;
+use App\Http\Controllers\InformasiKamarController;
 
 Route::middleware('guest')->group(function () {
 
