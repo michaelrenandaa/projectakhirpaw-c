@@ -13,6 +13,7 @@ use App\Http\Controllers\InformasiKamarController;
 use App\Http\Controllers\PenghuniKeluhanController;
 use App\Http\Controllers\KeluhanController;
 use App\Http\Controllers\PenghuniPengumumanController;
+use App\Http\Controllers\PenghuniPengajuanSurveiController;
 
 Route::middleware('guest')->group(function () {
 
