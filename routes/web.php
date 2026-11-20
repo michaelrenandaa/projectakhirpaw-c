@@ -10,6 +10,7 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\InformasiKamarController;
+use App\Http\Controllers\KeluhanController;
 
 Route::middleware('guest')->group(function () {
 
@@ -89,6 +90,9 @@ Route::middleware(['auth', 'role:pemilik_kos'])
             ->name('pembayaran.update');
 
         Route::resource('pengumuman', PengumumanController::class);
+
+        Route::resource('keluhan', KeluhanController::class)
+        ->only(['index', 'show', 'update']);
 
     });
 
