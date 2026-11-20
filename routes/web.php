@@ -11,6 +11,7 @@ use App\Http\Controllers\PengumumanController;
 use App\Http\Controllers\FasilitasController;
 use App\Http\Controllers\InformasiKamarController;
 use App\Http\Controllers\KeluhanController;
+use App\Http\Controllers\PenghuniPengumumanController;
 
 Route::middleware('guest')->group(function () {
 
@@ -101,4 +102,11 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
     Route::get('/penghuni/informasi-kamar', [InformasiKamarController::class, 'index'])
         ->name('penghuni.informasi-kamar');
+
+    Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
+    ->name('penghuni.pengumuman.index');
+
+    Route::get('/penghuni/pengumuman/{pengumuman}', [PenghuniPengumumanController::class, 'show'])
+    ->name('penghuni.pengumuman.show');
+
 });
