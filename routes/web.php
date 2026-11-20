@@ -101,6 +101,18 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 
 Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
+    Route::get('/penghuni/pengajuan-survei', [PenghuniPengajuanSurveiController::class, 'index'])
+    ->name('penghuni.survei.index');
+
+    Route::get('/penghuni/pengajuan-survei/create', [PenghuniPengajuanSurveiController::class, 'create'])
+    ->name('penghuni.survei.create');
+
+    Route::post('/penghuni/pengajuan-survei', [PenghuniPengajuanSurveiController::class, 'store'])
+    ->name('penghuni.survei.store');
+
+    Route::get('/penghuni/pengajuan-survei/{pengajuanSurvei}', [PenghuniPengajuanSurveiController::class, 'show'])
+    ->name('penghuni.survei.show');
+
     Route::get('/penghuni/informasi-kamar', [InformasiKamarController::class, 'index'])
         ->name('penghuni.informasi-kamar');
 
