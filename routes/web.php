@@ -14,6 +14,7 @@ use App\Http\Controllers\PenghuniKeluhanController;
 use App\Http\Controllers\KeluhanController;
 use App\Http\Controllers\PenghuniPengumumanController;
 use App\Http\Controllers\PenghuniPengajuanSurveiController;
+use App\Http\Controllers\PenghuniController;
 
 Route::middleware('guest')->group(function () {
 
@@ -95,6 +96,9 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 
         Route::resource('keluhan', KeluhanController::class)
         ->only(['index', 'show', 'update']);
+
+        Route::resource('penghuni', PenghuniController::class)
+        ->only([ 'index', 'show', 'edit', 'update']);
 
     });
 
