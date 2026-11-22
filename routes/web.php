@@ -15,6 +15,7 @@ use App\Http\Controllers\KeluhanController;
 use App\Http\Controllers\PenghuniPengumumanController;
 use App\Http\Controllers\PenghuniPengajuanSurveiController;
 use App\Http\Controllers\PenghuniController;
+use App\Http\Controllers\ProfilPenghuniController;
 
 Route::middleware('guest')->group(function () {
 
@@ -132,10 +133,15 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
     Route::get('/penghuni/keluhan/{keluhan}', [PenghuniKeluhanController::class, 'show'])
         ->name('penghuni.keluhan.show');
 
-        Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
+    Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
     ->name('penghuni.pengumuman.index');
 
     Route::get('/penghuni/pengumuman/{pengumuman}', [PenghuniPengumumanController::class, 'show'])
     ->name('penghuni.pengumuman.show');
 
+    Route::get('/penghuni/profil', [ProfilPenghuniController::class, 'edit'])
+        ->name('penghuni.profil');
+
+    Route::put('/penghuni/profil', [ProfilPenghuniController::class, 'update'])
+        ->name('penghuni.profil.update');
 });
