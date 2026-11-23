@@ -41,20 +41,29 @@
     gap: 20px;
 }
 .activity {
-    padding: 13px 0;
-    border-bottom: 1px solid var(--border);
-    font-size: 12px;
-}
-.activity:last-child {
-    border-bottom: 0;
-}
-.activity p {
+    min-height: 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     color: var(--muted);
-    margin-top: 5px;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13px;
+    text-align: center;
 }
-.activity small {
-    color: var(--text);
-    font-size: 11px;
+
+table tbody td a,
+table tbody td button {
+    background-color: #eaf0e3 !important;
+    color: #46543b !important;
+    border: 1px solid #dce5d2 !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+}
+
+table tbody td a:hover,
+table tbody td button:hover {
+    background-color: #6f7d4d !important;
+    color: #ffffff !important;
+    border-color: #6f7d4d !important;
 }

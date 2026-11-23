@@ -1,17 +1,18 @@
     :root {
-        --auth-page: #f3f5f7;
+        --auth-page: #f5f6f1;
         --auth-surface: #ffffff;
-        --auth-primary: #34495e;
-        --auth-primary-hover: #40596f;
-        --auth-accent: #71869a;
-        --auth-text: #303a43;
-        --auth-muted: #89939d;
-        --auth-border: #e2e7ec;
-        --auth-soft: #edf1f5;
+        --auth-primary: #536b45;
+        --auth-primary-hover: #43583a;
+        --auth-accent: #a3b18a;
+        --auth-text: #283329;
+        --auth-muted: #818a7d;
+        --auth-border: #e1e6da;
+        --auth-soft: #eef2e8;
         --auth-danger-bg: #fceaea;
         --auth-danger: #a94747;
-        --auth-success-bg: #e8eee9;
-        --auth-success: #506b57;
+
+        --auth-success-bg: #e8f0e5;
+        --auth-success: #536b45;
     }
 
     * {

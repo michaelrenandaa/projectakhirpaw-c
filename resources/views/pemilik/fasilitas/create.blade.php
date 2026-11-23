@@ -75,12 +75,8 @@
             <div class="form-group-custom">
                 <label>Ikon Fasilitas</label>
 
-                <input type="text" name="ikon" class="form-input" placeholder="Contoh: wifi, air-conditioning, atau 📶"
+                <input type="text" name="ikon" class="form-input" placeholder="Contoh: wifi, air-conditioning"
                     value="{{ old('ikon') }}">
-
-                <small style="display:block;color:#888;margin-top:7px;">
-                    Masukkan nama ikon atau simbol sederhana sebagai penanda fasilitas.
-                </small>
             </div>
 
         </div>
