@@ -17,6 +17,7 @@ use App\Http\Controllers\PenghuniPengajuanSurveiController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\ProfilPenghuniController;
 use App\Http\Controllers\DashboardPenghuniController;
+use App\Http\Controllers\PengaturanAkunPemilikController;
 
 Route::middleware('guest')->group(function () {
 
@@ -99,6 +100,14 @@ Route::middleware(['auth', 'role:pemilik_kos'])
         Route::resource('penghuni', PenghuniController::class)
             ->only(['index', 'show', 'edit', 'update']);
 
+        Route::get('/pengaturan-akun', [PengaturanAkunPemilikController::class, 'edit'])
+            ->name('pengaturan-akun');
+
+        Route::put('/pengaturan-akun/profil', [PengaturanAkunPemilikController::class, 'updateProfile'])
+            ->name('pengaturan-akun.profil.update');
+
+        Route::put('/pengaturan-akun/password', [PengaturanAkunPemilikController::class, 'updatePassword'])
+            ->name('pengaturan-akun.password.update');
     });
 
 
