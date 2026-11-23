@@ -1,24 +1,17 @@
 .app {
     display: flex;
-    width: 100%;
     min-height: 100vh;
 }
 
 .sidebar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 100;
-    display: flex;
-    flex-direction: column;
     width: 245px;
-    height: 100vh;
-    min-height: 100vh;
+    background: var(--sidebar-color);
     padding: 28px 18px;
-    background: var(--sidebar-color, #586d48);
     border: 0;
+    position: fixed;
+    height: 100vh;
     overflow-y: auto;
-    overflow-x: hidden;
+    z-index: 20;
 }
 
 .brand {
