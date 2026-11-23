@@ -7,7 +7,7 @@
     <div class="page-heading">
         <h1>Manajemen Fasilitas</h1>
         <p>
-            Kelola daftar fasilitas Kost Harmoni agar informasi
+            Kelola daftar fasilitas Kostify agar informasi
             fasilitas kamar selalu terorganisir.
         </p>
     </div>
@@ -27,31 +27,24 @@
     <div class="stats">
 
         <div class="stat-card">
-            <div class="stat-icon">▦</div>
             <div class="label">Total Fasilitas</div>
             <h2>{{ $totalFasilitas }}</h2>
-            <small>Seluruh fasilitas terdaftar</small>
+
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon">✓</div>
             <div class="label">Fasilitas Aktif</div>
             <h2>{{ $fasilitasAktif }}</h2>
-            <small>Fasilitas tersedia</small>
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon">×</div>
             <div class="label">Tidak Aktif</div>
             <h2>{{ $fasilitasTidakAktif }}</h2>
-            <small>Fasilitas tidak digunakan</small>
         </div>
 
         <div class="stat-card">
-            <div class="stat-icon">⌂</div>
             <div class="label">Terhubung ke Kamar</div>
             <h2>{{ \App\Models\Fasilitas::has('kamars')->count() }}</h2>
-            <small>Fasilitas yang digunakan kamar</small>
         </div>
 
     </div>
@@ -61,7 +54,7 @@
         <div>
             <h3>Daftar Fasilitas</h3>
             <p style="font-size:12px;color:#888;margin-top:5px;">
-                Berikut seluruh fasilitas Kost Harmoni.
+                Berikut seluruh fasilitas Kostify.
             </p>
         </div>
 
@@ -211,17 +204,7 @@
 
                         <tr>
                             <td colspan="8" style="text-align:center;padding:35px;color:#888;">
-
-                                <div style="font-size:30px;margin-bottom:10px;">
-                                    ◇
-                                </div>
-
                                 Belum ada data fasilitas.
-
-                                <p style="font-size:11px;margin-top:5px;">
-                                    Klik Tambah Fasilitas untuk memasukkan fasilitas baru.
-                                </p>
-
                             </td>
                         </tr>
 

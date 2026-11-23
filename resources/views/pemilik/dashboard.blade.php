@@ -6,32 +6,28 @@
 
     <div class="page-heading">
         <h1>Selamat Datang, {{ auth()->user()->name }}!</h1>
-        <p>Berikut ringkasan aktivitas dan informasi Kost Harmoni hari ini.</p>
+        <p>Berikut ringkasan aktivitas dan informasi Kostify ini.</p>
     </div>
 
     <div class="stats">
         <div class="stat-card">
             <div class="label">Total Kamar</div>
             <h2>{{ $totalKamar }}</h2>
-            <small>Jumlah seluruh kamar</small>
         </div>
 
         <div class="stat-card">
             <div class="label">Kamar Terisi</div>
             <h2>{{ $kamarTerisi }}</h2>
-            <small>Kamar sedang ditempati</small>
         </div>
 
         <div class="stat-card">
             <div class="label">Kamar Tersedia</div>
             <h2>{{ $kamarTersedia }}</h2>
-            <small>Siap untuk disewakan</small>
         </div>
 
         <div class="stat-card">
             <div class="label">Pengajuan Menunggu</div>
             <h2>{{ $pengajuanMenunggu }}</h2>
-            <small>Perlu diperiksa</small>
         </div>
     </div>
 
@@ -70,7 +66,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="5" class="text-center">
+                                <td colspan="5" class="empty-state">
                                     Belum ada pengajuan.
                                 </td>
                             </tr>
@@ -144,7 +140,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="text-center">
+                            <td colspan="5" class="empty-state">
                                 Belum ada pembayaran.
                             </td>
                         </tr>
