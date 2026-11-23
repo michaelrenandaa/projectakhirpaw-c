@@ -16,6 +16,7 @@ use App\Http\Controllers\PenghuniPengumumanController;
 use App\Http\Controllers\PenghuniPengajuanSurveiController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\ProfilPenghuniController;
+use App\Http\Controllers\DashboardPenghuniController;
 
 Route::middleware('guest')->group(function () {
 
@@ -45,12 +46,9 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:pemilik_kos')
         ->name('pemilik.dashboard');
 
-    Route::get('/dashboard/penghuni', function () {
-        return 'Dashboard Penghuni';
-    })
+    Route::get('/dashboard/penghuni', [DashboardPenghuniController::class, 'index'])
         ->middleware('role:penghuni')
         ->name('penghuni.dashboard');
-
 });
 
 
@@ -59,9 +57,9 @@ Route::middleware(['auth', 'role:pemilik_kos'])
     ->name('pemilik.')
     ->group(function () {
 
-         Route::resource('kamar', KamarController::class);
+        Route::resource('kamar', KamarController::class);
 
-         Route::resource('fasilitas', FasilitasController::class)
+        Route::resource('fasilitas', FasilitasController::class)
             ->parameters([
                 'fasilitas' => 'fasilitas'
             ]);
@@ -96,10 +94,10 @@ Route::middleware(['auth', 'role:pemilik_kos'])
         Route::resource('pengumuman', PengumumanController::class);
 
         Route::resource('keluhan', KeluhanController::class)
-        ->only(['index', 'show', 'update']);
+            ->only(['index', 'show', 'update']);
 
         Route::resource('penghuni', PenghuniController::class)
-        ->only([ 'index', 'show', 'edit', 'update']);
+            ->only(['index', 'show', 'edit', 'update']);
 
     });
 
@@ -107,16 +105,16 @@ Route::middleware(['auth', 'role:pemilik_kos'])
 Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
     Route::get('/penghuni/pengajuan-survei', [PenghuniPengajuanSurveiController::class, 'index'])
-    ->name('penghuni.survei.index');
+        ->name('penghuni.survei.index');
 
     Route::get('/penghuni/pengajuan-survei/create', [PenghuniPengajuanSurveiController::class, 'create'])
-    ->name('penghuni.survei.create');
+        ->name('penghuni.survei.create');
 
     Route::post('/penghuni/pengajuan-survei', [PenghuniPengajuanSurveiController::class, 'store'])
-    ->name('penghuni.survei.store');
+        ->name('penghuni.survei.store');
 
     Route::get('/penghuni/pengajuan-survei/{pengajuanSurvei}', [PenghuniPengajuanSurveiController::class, 'show'])
-    ->name('penghuni.survei.show');
+        ->name('penghuni.survei.show');
 
     Route::get('/penghuni/informasi-kamar', [InformasiKamarController::class, 'index'])
         ->name('penghuni.informasi-kamar');
@@ -134,10 +132,10 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
         ->name('penghuni.keluhan.show');
 
     Route::get('/penghuni/pengumuman', [PenghuniPengumumanController::class, 'index'])
-    ->name('penghuni.pengumuman.index');
+        ->name('penghuni.pengumuman.index');
 
     Route::get('/penghuni/pengumuman/{pengumuman}', [PenghuniPengumumanController::class, 'show'])
-    ->name('penghuni.pengumuman.show');
+        ->name('penghuni.pengumuman.show');
 
     Route::get('/penghuni/profil', [ProfilPenghuniController::class, 'edit'])
         ->name('penghuni.profil');

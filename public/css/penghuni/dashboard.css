@@ -1,0 +1,450 @@
+/* DASHBOARD PENGHUNI */
+
+.resident-welcome {
+    background: linear-gradient(120deg, #e4ebdf, #f1f3e9);
+    border-radius: 16px;
+    padding: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.resident-welcome span {
+    color: #526b50;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.resident-welcome h1 {
+    color: #344b3a;
+    font-size: 24px;
+    margin: 10px 0;
+}
+
+.resident-welcome p {
+    color: #71806e;
+    font-size: 13px;
+    line-height: 1.7;
+    max-width: 550px;
+}
+
+.welcome-decoration {
+    font-size: 100px;
+    color: rgba(82, 107, 80, .18);
+}
+
+/* STATISTIK */
+
+.resident-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.resident-stat-card {
+    background: #fff;
+    border: 1px solid #e5e9e1;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.resident-stat-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.icon-survey {
+    background: #e9eee5;
+    color: #607b5b;
+}
+
+.icon-rental {
+    background: #f1eee1;
+    color: #8c7950;
+}
+
+.icon-bill {
+    background: #e8edf3;
+    color: #607b96;
+}
+
+.icon-complaint {
+    background: #f5eae7;
+    color: #a86c60;
+}
+
+.resident-stat-card span {
+    font-size: 11px;
+    color: #888;
+}
+
+.resident-stat-card h2 {
+    font-size: 23px;
+    color: #344b3a;
+    margin-top: 6px;
+}
+
+/* JUDUL BAGIAN */
+
+.resident-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 28px 0 14px;
+}
+
+.resident-section-heading h3 {
+    font-size: 17px;
+    color: #344b3a;
+}
+
+.resident-section-heading p {
+    color: #92998e;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* INFORMASI KAMAR */
+
+.resident-room-card {
+    background: #fff;
+    border: 1px solid #e5e9e1;
+    border-radius: 12px;
+    padding: 23px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.resident-room-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 12px;
+    background: #e4ebdf;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    color: #526b50;
+    flex-shrink: 0;
+}
+
+.resident-room-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.resident-overline {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: #879b82;
+}
+
+.resident-room-info h2 {
+    margin: 7px 0;
+    color: #344b3a;
+    font-size: 20px;
+}
+
+.resident-room-info p {
+    color: #888;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.resident-room-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #7b8577;
+    font-size: 12px;
+}
+
+.resident-room-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.resident-room-status small {
+    color: #888;
+    font-size: 11px;
+}
+
+/* PANEL DAN AKTIVITAS */
+
+.resident-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.resident-panel {
+    background: #fff;
+    border: 1px solid #e5e9e1;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.resident-panel-heading {
+    margin-bottom: 18px;
+}
+
+.resident-panel-heading h3 {
+    color: #344b3a;
+    font-size: 15px;
+}
+
+.resident-panel-heading p {
+    color: #999;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.resident-activity {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+}
+
+.activity-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 9px;
+    background: #e4ebdf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #526b50;
+    flex-shrink: 0;
+}
+
+.activity-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.activity-content strong {
+    color: #344b3a;
+    font-size: 13px;
+}
+
+.activity-content small {
+    color: #999;
+    font-size: 11px;
+}
+
+.resident-empty {
+    text-align: center;
+    padding: 22px 10px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* DAFTAR TAGIHAN DAN KELUHAN */
+
+.resident-list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.resident-list-item:last-child {
+    border-bottom: none;
+}
+
+.resident-list-item > div:first-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resident-list-item strong {
+    color: #344b3a;
+    font-size: 13px;
+}
+
+.resident-list-item small {
+    color: #999;
+    font-size: 11px;
+}
+
+.resident-list-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 7px;
+}
+
+/* PENGUMUMAN */
+
+.resident-announcement {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 16px 0;
+    border-bottom: 1px solid #edf0eb;
+}
+
+.resident-announcement:last-child {
+    border-bottom: none;
+}
+
+.resident-announcement img,
+.announcement-default-icon {
+    width: 75px;
+    height: 75px;
+    border-radius: 9px;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.announcement-default-icon {
+    background: #e4ebdf;
+    color: #526b50;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resident-announcement > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resident-announcement-category {
+    color: #879b82;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.resident-announcement strong {
+    color: #344b3a;
+    font-size: 14px;
+}
+
+.resident-announcement p {
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resident-announcement small {
+    color: #aaa;
+    font-size: 11px;
+}
+
+/* BADGE STATUS */
+
+.resident-status-badge {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.status-aktif,
+.status-dipublikasikan,
+.status-berhasil,
+.status-lunas,
+.status-selesai {
+    background: #e4f2e5;
+    color: #347342;
+}
+
+.status-menunggu,
+.status-menunggu_konfirmasi,
+.status-menunggu_persetujuan,
+.status-menunggu_verifikasi,
+.status-belum_dibayar,
+.status-terlambat,
+.status-belum_ada {
+    background: #fff1d8;
+    color: #9a681b;
+}
+
+.status-diproses,
+.status-disetujui,
+.status-menunggu_pembayaran {
+    background: #e5edf7;
+    color: #42658c;
+}
+
+.status-ditolak,
+.status-dibatalkan {
+    background: #fce5e3;
+    color: #b34840;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    .resident-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .resident-dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resident-welcome {
+        padding: 23px;
+    }
+
+    .welcome-decoration {
+        display: none;
+    }
+}
+
+@media (max-width: 500px) {
+    .resident-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .resident-room-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .resident-room-status {
+        width: 100%;
+        align-items: flex-start;
+    }
+
+    .resident-list-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resident-list-right {
+        align-items: flex-start;
+    }
+}
