@@ -1,0 +1,260 @@
+
+/* =========================================
+   KOSTIFY - RESIDENT SIDEBAR
+========================================= */
+
+.resident-sidebar {
+    width: 255px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #46563D;
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow: hidden;
+}
+
+/* BRAND */
+
+.resident-brand {
+    padding: 27px 30px 15px;
+}
+
+.resident-brand h2 {
+    color: #FFFFFF;
+    font-size: 25px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* PANEL LABEL */
+
+.resident-panel-label {
+    color: #B7C7B1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 0 30px;
+    margin: 5px 0 25px;
+}
+
+/* MENU */
+
+.resident-menu {
+    flex: 1;
+    padding: 0 20px;
+    overflow: hidden;
+    min-height: 0;
+}
+
+.resident-menu-label {
+    color: #B7C7B1;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 0 12px;
+    margin-bottom: 13px;
+}
+
+.resident-menu-spacer {
+    margin-top: 23px;
+}
+
+.resident-menu a,
+.resident-bottom-link,
+.resident-logout {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 5px;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: #E8EDE5;
+    text-decoration: none;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.resident-menu a:hover,
+.resident-bottom-link:hover,
+.resident-logout:hover {
+    background: rgba(255, 255, 255, 0.07);
+    color: #FFFFFF;
+}
+
+.resident-menu a.active,
+.resident-bottom-link.active {
+    background: #5D7048;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+
+/* PENGATURAN DAN LOGOUT */
+
+.resident-sidebar-bottom {
+    padding: 12px 20px 24px;
+    flex-shrink: 0;
+}
+
+.resident-sidebar-bottom .resident-menu-label {
+    margin-bottom: 13px;
+}
+
+.resident-logout {
+    margin-bottom: 0;
+    font-weight: 500;
+}
+
+.resident-sidebar-bottom form {
+    margin: 0;
+}
+
+/* MAIN CONTENT */
+
+.resident-main {
+    margin-left: 255px;
+    min-height: 100vh;
+    padding: 30px 35px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+    .resident-sidebar {
+        width: 215px;
+    }
+
+    .resident-main {
+        margin-left: 215px;
+        padding: 25px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .resident-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        overflow: visible;
+    }
+
+    .resident-menu {
+        overflow: visible;
+        padding: 12px 18px;
+    }
+
+    .resident-sidebar-bottom {
+        padding: 12px 18px;
+    }
+
+    .resident-main {
+        margin-left: 0;
+        padding: 22px 15px;
+    }
+
+    .resident-brand {
+        padding: 18px 22px 12px;
+    }
+}
+
+
+/* =========================================
+   TOPBAR PENGHUNI - KOSTIFY
+========================================= */
+
+.resident-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 94px;
+    padding: 18px 24px;
+    background: #FFFFFF;
+    border: 1px solid #DCE5D6;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+/* JUDUL TOPBAR */
+.resident-topbar-heading strong {
+    color: #344B3A;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.resident-topbar-heading small {
+    color: #82917D;
+    font-size: 13px;
+}
+
+/* PROFIL PENGHUNI */
+.resident-topbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+/* FOTO PROFIL */
+.resident-topbar-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #E8EFE4;
+    color: #526B50;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.resident-topbar-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* NAMA PENGHUNI */
+.resident-topbar-user strong {
+    display: block;
+    color: #344B3A;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.resident-topbar-user small {
+    color: #82917D;
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .resident-topbar {
+        padding: 15px;
+        min-height: 80px;
+    }
+
+    .resident-topbar-avatar {
+        width: 40px;
+        height: 40px;
+    }
+
+    .resident-topbar-user strong {
+        font-size: 12px;
+    }
+
+    .resident-topbar-user small {
+        font-size: 10px;
+    }
+}

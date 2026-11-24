@@ -14,6 +14,7 @@ use App\Http\Controllers\PenghuniKeluhanController;
 use App\Http\Controllers\KeluhanController;
 use App\Http\Controllers\PenghuniPengumumanController;
 use App\Http\Controllers\PenghuniPengajuanSurveiController;
+use App\Http\Controllers\PenghuniPengajuanSewaController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\ProfilPenghuniController;
 use App\Http\Controllers\PenghuniTagihanController;
@@ -165,4 +166,7 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
     
     Route::get('/penghuni/riwayat-pembayaran', [RiwayatPembayaranController::class, 'index'])
     ->name('penghuni.riwayat-pembayaran');
+
+        Route::get('/penghuni/pengajuan-sewa', [PengajuanSewaController::class, 'index'])
+        ->name('penghuni.pengajuan-sewa.index');
 });

@@ -12,7 +12,7 @@
         </div>
 
         <a href="{{ route('penghuni.survei.index') }}" class="resident-reset-button">
-            ← Kembali
+            Kembali
         </a>
     </div>
 
@@ -135,18 +135,10 @@
     @else
 
         <div class="resident-panel resident-no-room">
-            <div class="no-room-icon">⌂</div>
-
-            <h2>Belum Ada Kamar Tersedia</h2>
-
             <p>
                 Saat ini belum ada kamar yang tersedia untuk disurvei.
                 Silakan periksa kembali nanti.
             </p>
-
-            <a href="{{ route('penghuni.survei.index') }}" class="resident-detail-button">
-                Kembali ke Pengajuan Survei
-            </a>
         </div>
 
     @endif

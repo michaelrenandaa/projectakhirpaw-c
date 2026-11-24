@@ -13,7 +13,7 @@
 
     <a href="{{ route('penghuni.pengajuan-sewa.index') }}"
        class="resident-reset-button">
-        ← Kembali
+        Kembali
     </a>
 </div>
 

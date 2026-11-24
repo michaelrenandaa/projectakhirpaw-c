@@ -11,9 +11,10 @@
             <p>Ajukan jadwal kunjungan untuk melihat kamar Kost Harmoni.</p>
         </div>
 
-        <a href="{{ route('penghuni.survei.create') }}" class="resident-save-button resident-create-button">
-            + Ajukan Survei
-        </a>
+<a href="{{ route('penghuni.survei.create') }}" class="btn-ajukan-survei">
+    <span>+</span>
+    Ajukan Survei
+</a>
     </div>
 
     @if(session('success'))
@@ -53,10 +54,6 @@
             @endphp
 
             <div class="resident-survey-item">
-
-                <div class="resident-survey-icon">
-                    ▣
-                </div>
 
                 <div class="resident-survey-content">
 
@@ -113,14 +110,7 @@
         @empty
 
             <div class="resident-empty">
-                <div class="no-room-icon">▣</div>
-
                 <h3>Belum Ada Pengajuan Survei</h3>
-
-                <p>
-                    Kamu belum pernah mengajukan jadwal survei kamar.
-                    Klik tombol Ajukan Survei untuk memulai.
-                </p>
             </div>
 
         @endforelse
