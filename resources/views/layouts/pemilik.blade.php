@@ -67,6 +67,13 @@
                 Keluhan
             </a>
 
+            <div class="menu-label">PENGATURAN</div>
+
+            <a href="{{ route('pemilik.pengaturan-akun') }}"
+                class="{{ request()->routeIs('pemilik.pengaturan-akun*') ? 'active' : '' }}">
+                Pengaturan Akun
+            </a>
+
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
                 <button type="submit" class="logout-button">
