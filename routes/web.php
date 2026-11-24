@@ -152,4 +152,13 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
     Route::put('/penghuni/profil', [ProfilPenghuniController::class, 'update'])
         ->name('penghuni.profil.update');
+
+    Route::get('/penghuni/tagihan', [PenghuniTagihanController::class, 'index'])
+        ->name('penghuni.tagihan.index');
+
+    Route::get('/penghuni/tagihan/{tagihan}', [PenghuniTagihanController::class, 'show'])
+        ->name('penghuni.tagihan.show');
+
+    Route::post('/penghuni/tagihan/{tagihan}/pembayaran', [PenghuniTagihanController::class, 'store'])
+        ->name('penghuni.tagihan.pembayaran.store');
 });
