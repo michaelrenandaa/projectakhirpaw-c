@@ -12,7 +12,6 @@
     </div>
 </div>
 
-{{-- RINGKASAN TAGIHAN --}}
 <div class="resident-stats">
 
     <div class="resident-stat-card">
@@ -49,7 +48,6 @@
 
 </div>
 
-{{-- DAFTAR TAGIHAN --}}
 <div class="resident-section-heading">
     <div>
         <h3>Riwayat Tagihan</h3>
