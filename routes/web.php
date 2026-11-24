@@ -19,6 +19,7 @@ use App\Http\Controllers\ProfilPenghuniController;
 use App\Http\Controllers\PenghuniTagihanController;
 use App\Http\Controllers\DashboardPenghuniController;
 use App\Http\Controllers\PengaturanAkunPemilikController;
+use App\Http\Controllers\RiwayatPembayaranController;
 
 Route::middleware('guest')->group(function () {
 
@@ -161,4 +162,7 @@ Route::middleware(['auth', 'role:penghuni'])->group(function () {
 
     Route::post('/penghuni/tagihan/{tagihan}/pembayaran', [PenghuniTagihanController::class, 'store'])
         ->name('penghuni.tagihan.pembayaran.store');
+    
+    Route::get('/penghuni/riwayat-pembayaran', [RiwayatPembayaranController::class, 'index'])
+    ->name('penghuni.riwayat-pembayaran');
 });
