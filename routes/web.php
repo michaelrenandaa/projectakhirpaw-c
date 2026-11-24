@@ -16,6 +16,7 @@ use App\Http\Controllers\PenghuniPengumumanController;
 use App\Http\Controllers\PenghuniPengajuanSurveiController;
 use App\Http\Controllers\PenghuniController;
 use App\Http\Controllers\ProfilPenghuniController;
+use App\Http\Controllers\PenghuniTagihanController;
 
 Route::middleware('guest')->group(function () {
 
