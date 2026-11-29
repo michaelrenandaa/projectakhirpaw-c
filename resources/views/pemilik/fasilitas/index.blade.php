@@ -12,6 +12,7 @@
         </p>
     </div>
 
+
     @if(session('success'))
         <div class="alert-success">
             {{ session('success') }}
@@ -29,7 +30,6 @@
         <div class="stat-card">
             <div class="label">Total Fasilitas</div>
             <h2>{{ $totalFasilitas }}</h2>
-
         </div>
 
         <div class="stat-card">
@@ -53,22 +53,26 @@
 
         <div>
             <h3>Daftar Fasilitas</h3>
-            <p style="font-size:12px;color:#888;margin-top:5px;">
+            <p style="font-size:12px; color:#888; margin-top:5px;">
                 Berikut seluruh fasilitas Kostify.
             </p>
         </div>
 
         <a href="{{ route('pemilik.fasilitas.create') }}" class="btn-green">
-            + Tambah Fasilitas
+            Tambah Fasilitas
         </a>
 
     </div>
 
-    <form method="GET" action="{{ route('pemilik.fasilitas.index') }}" class="filter-form">
+
+    <form method="GET" action="{{ route('pemilik.fasilitas.index') }}" class="facility-filter-form">
+
 
         <input type="text" name="q" placeholder="Cari nama fasilitas..." value="{{ request('q') }}">
 
+
         <select name="kategori">
+
             <option value="">Semua Kategori</option>
 
             @foreach([
@@ -85,9 +89,12 @@
                 </option>
 
             @endforeach
+
         </select>
 
+
         <select name="status">
+
             <option value="">Semua Status</option>
 
             <option value="aktif" {{ request('status') == 'aktif' ? 'selected' : '' }}>
@@ -97,13 +104,15 @@
             <option value="tidak_aktif" {{ request('status') == 'tidak_aktif' ? 'selected' : '' }}>
                 Tidak Aktif
             </option>
+
         </select>
 
-        <button type="submit" class="btn-green">
+        <button type="submit" class="facility-search-btn">
             Cari
         </button>
 
-        <a href="{{ route('pemilik.fasilitas.index') }}" class="btn-secondary">
+
+        <a href="{{ route('pemilik.fasilitas.index') }}" class="facility-reset-btn">
             Reset
         </a>
 
@@ -114,10 +123,10 @@
         <div class="table-wrapper">
 
             <table>
+
                 <thead>
                     <tr>
                         <th>No.</th>
-                        <th>Fasilitas</th>
                         <th>Nama Fasilitas</th>
                         <th>Kategori</th>
                         <th>Deskripsi</th>
@@ -132,36 +141,27 @@
                     @forelse($fasilitasList as $item)
 
                         <tr>
+
+
                             <td>
-                                {{ $loop->iteration + (($fasilitasList->currentPage() - 1) * $fasilitasList->perPage()) }}
+                                {{ $fasilitasList->firstItem() + $loop->index }}
                             </td>
 
                             <td>
-
-                                @if($item->foto_fasilitas)
-
-                                    <img src="{{ asset('storage/' . $item->foto_fasilitas) }}" class="facility-image"
-                                        alt="{{ $item->nama_fasilitas }}">
-
-                                @else
-
-                                    <div class="facility-icon">
-                                        {{ $item->ikon ?: '◇' }}
-                                    </div>
-
-                                @endif
-
+                                <strong>
+                                    {{ $item->nama_fasilitas }}
+                                </strong>
                             </td>
 
                             <td>
-                                <strong>{{ $item->nama_fasilitas }}</strong>
+                                {{ $item->kategori }}
                             </td>
 
-                            <td>{{ $item->kategori }}</td>
 
                             <td>
-                                {{ Str::limit($item->deskripsi ?? '-', 40) }}
+                                {{ \Illuminate\Support\Str::limit($item->deskripsi ?? '-', 40) }}
                             </td>
+
 
                             <td>
                                 {{ $item->kamars_count }} Kamar
@@ -175,35 +175,43 @@
 
                             <td>
 
-                                <div class="action-links">
+                                <div class="action-links facility-action-links">
 
-                                    <a href="{{ route('pemilik.fasilitas.show', $item->id_fasilitas) }}">
+
+                                    <a href="{{ route('pemilik.fasilitas.show', $item->id_fasilitas) }}"
+                                        class="facility-btn-detail">
                                         Detail
                                     </a>
 
-                                    <a href="{{ route('pemilik.fasilitas.edit', $item->id_fasilitas) }}">
+
+                                    <a href="{{ route('pemilik.fasilitas.edit', $item->id_fasilitas) }}"
+                                        class="facility-btn-edit">
                                         Edit
                                     </a>
 
+
                                     <form action="{{ route('pemilik.fasilitas.destroy', $item->id_fasilitas) }}" method="POST"
                                         onsubmit="return confirm('Yakin ingin menghapus fasilitas ini?')">
+
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn-danger">
+                                        <button type="submit" class="btn-danger facility-btn-delete">
                                             Hapus
                                         </button>
+
                                     </form>
 
                                 </div>
 
                             </td>
+
                         </tr>
 
                     @empty
 
                         <tr>
-                            <td colspan="8" style="text-align:center;padding:35px;color:#888;">
+                            <td colspan="8" style="text-align:center; padding:35px; color:#888;">
                                 Belum ada data fasilitas.
                             </td>
                         </tr>
@@ -211,6 +219,7 @@
                     @endforelse
 
                 </tbody>
+
             </table>
 
         </div>

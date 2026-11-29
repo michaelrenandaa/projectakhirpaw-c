@@ -149,7 +149,6 @@
             }
         });
 
-        // Tanggal publikasi
         const statusPengumuman = document.getElementById('status_pengumuman');
         const tanggalPublishGroup = document.getElementById('tanggalPublishGroup');
         const tanggalPublish = document.getElementById('tanggal_publish');

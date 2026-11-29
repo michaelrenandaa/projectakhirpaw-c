@@ -21,7 +21,6 @@ class PembayaranController extends Controller
             'pemverifikasi',
         ]);
 
-        // Pencarian pembayaran, penghuni, dan kamar
         if ($request->filled('q')) {
             $keyword = $request->q;
 
@@ -45,12 +44,10 @@ class PembayaranController extends Controller
             });
         }
 
-        // Filter status pembayaran
         if ($request->filled('status')) {
             $query->where('status_pembayaran', $request->status);
         }
 
-        // Filter metode pembayaran
         if ($request->filled('metode')) {
             $query->where('metode_pembayaran', $request->metode);
         }
@@ -121,7 +118,6 @@ class PembayaranController extends Controller
         try {
             DB::transaction(function () use ($pembayaran, $validated) {
 
-                // Kunci pembayaran agar tidak diproses bersamaan.
                 $pembayaran = Pembayaran::whereKey($pembayaran->getKey())
                     ->lockForUpdate()
                     ->firstOrFail();
@@ -132,7 +128,6 @@ class PembayaranController extends Controller
                     );
                 }
 
-                // Kunci tagihan agar perhitungan pembayaran tetap konsisten.
                 $tagihan = Tagihan::whereKey($pembayaran->id_tagihan)
                     ->lockForUpdate()
                     ->firstOrFail();
@@ -146,14 +141,12 @@ class PembayaranController extends Controller
                     'diverifikasi_pada' => now(),
                 ]);
 
-                // Jika pembayaran diterima, hitung total pembayaran berhasil.
                 $totalTerbayar = $tagihan->pembayarans()
                     ->where('status_pembayaran', 'berhasil')
                     ->sum('jumlah_bayar');
 
                 if ($validated['status_pembayaran'] === 'berhasil') {
 
-                    // Tagihan menjadi lunas jika total pembayaran mencukupi.
                     if ($totalTerbayar >= $tagihan->jumlah_tagihan) {
 
                         $tagihan->update([
@@ -170,7 +163,6 @@ class PembayaranController extends Controller
                                 'status_sewa' => 'menunggu_mulai',
                             ]);
 
-                            // Kamar berubah menjadi terisi setelah tagihan lunas.
                             $pengajuanSewa = $sewa->pengajuanSewa()->first();
 
                             if ($pengajuanSewa) {
@@ -186,7 +178,6 @@ class PembayaranController extends Controller
                             }
                         }
                     } else {
-                        // Pembayaran diterima tetapi belum mencukupi tagihan.
                         $adaPembayaranMenunggu = $tagihan->pembayarans()
                             ->where('status_pembayaran', 'menunggu_verifikasi')
                             ->exists();
@@ -201,7 +192,6 @@ class PembayaranController extends Controller
                     }
 
                 } else {
-                    // Pembayaran ditolak, tagihan tetap harus dibayar.
                     if ($tagihan->status_tagihan !== 'lunas') {
                         $adaPembayaranMenunggu = $tagihan->pembayarans()
                             ->where('status_pembayaran', 'menunggu_verifikasi')

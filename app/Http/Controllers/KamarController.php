@@ -42,7 +42,6 @@ class KamarController extends Controller
         return view('pemilik.kamar.index', compact('kamars'));
     }
 
-
     public function create(): View
     {
         $fasilitas = Fasilitas::where(

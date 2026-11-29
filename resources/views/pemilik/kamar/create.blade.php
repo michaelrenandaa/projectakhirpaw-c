@@ -1,4 +1,3 @@
-
 @extends('layouts.pemilik')
 
 @section('title', 'Tambah Kamar')
@@ -7,7 +6,7 @@
 
 <div class="page-heading">
     <h1>Tambah Kamar</h1>
-    <p>Tambahkan informasi kamar baru di Kost Harmoni.</p>
+    <p>Tambahkan informasi kamar baru di Kostify.</p>
 </div>
 
 @if($errors->any())
@@ -81,13 +80,17 @@
                     class="form-input"
                     required
                 >
-                    <option value="tersedia"
-                        {{ old('status_kamar', 'tersedia') == 'tersedia' ? 'selected' : '' }}>
+                    <option
+                        value="tersedia"
+                        {{ old('status_kamar', 'tersedia') == 'tersedia' ? 'selected' : '' }}
+                    >
                         Tersedia
                     </option>
 
-                    <option value="perbaikan"
-                        {{ old('status_kamar') == 'perbaikan' ? 'selected' : '' }}>
+                    <option
+                        value="perbaikan"
+                        {{ old('status_kamar') == 'perbaikan' ? 'selected' : '' }}
+                    >
                         Dalam Perbaikan
                     </option>
                 </select>
@@ -105,7 +108,6 @@
         </div>
 
     </div>
-
 
     <div class="form-card">
 
@@ -139,7 +141,6 @@
 
     </div>
 
-
     <div class="form-card">
 
         <div class="card-title">
@@ -160,7 +161,7 @@
 
         @else
 
-            <div class="facility-list">
+            <div class="room-create-facility-list">
 
                 @foreach($fasilitas as $item)
 
@@ -183,7 +184,6 @@
 
     </div>
 
-
     <div style="display:flex;justify-content:flex-end;gap:12px;margin-bottom:25px;">
 
         <a
@@ -200,7 +200,6 @@
     </div>
 
 </form>
-
 
 <script>
     const inputFoto = document.getElementById('foto_kamar');

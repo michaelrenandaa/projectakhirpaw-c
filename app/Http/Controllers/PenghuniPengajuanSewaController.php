@@ -128,22 +128,25 @@ class PenghuniPengajuanSewaController extends Controller
             );
     }
 
-    public function show(PengajuanSewa $pengajuanSewa): View
-    {
-        
-        abort_unless(
-            (int) $pengajuanSewa->id_user === (int) auth()->id(),
-            404
-        );
+public function show($id)
+{
+    $pengajuanSewa = PengajuanSewa::with([
+        'user',
+        'kamar.fasilitas',
+        'pemroses',
+        'sewa.tagihans',
+    ])
+    ->whereKey($id)
+    ->whereHas('user', function ($query) {
+        $query->whereKey(auth()->id());
+    })
+    ->firstOrFail();
 
-        $pengajuanSewa->load([
-            'kamar.fasilitas',
-            'pemroses',
-            'sewa.tagihans',
-        ]);
+    return view(
+        'penghuni.pengajuan-sewa.show',
+        compact('pengajuanSewa')
+    );
+}
 
-        return view('penghuni.pengajuan-sewa.show', compact(
-            'pengajuanSewa'
-        ));
-    }
+    
 }

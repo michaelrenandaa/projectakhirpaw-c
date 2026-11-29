@@ -6,7 +6,7 @@
 
     <div class="page-heading">
         <h1>Pengaturan Akun</h1>
-        <p>Kelola informasi profil dan keamanan akun Kost Harmoni.</p>
+        <p>Kelola informasi profil dan keamanan akun Kostify.</p>
     </div>
 
     @if(session('success_profile'))

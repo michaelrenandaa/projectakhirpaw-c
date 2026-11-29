@@ -25,7 +25,6 @@
 
         <div class="resident-stat-card">
 
-
             <div>
                 <span>Survei Menunggu</span>
                 <h2>{{ $jumlahSurveiMenunggu }}</h2>
@@ -34,7 +33,6 @@
         </div>
 
         <div class="resident-stat-card">
-
 
             <div>
                 <span>Pengajuan Sewa Menunggu</span>
@@ -73,7 +71,6 @@
 
     </div>
 
-
     <div class="resident-room-card">
 
         @if($sewaAktif)
@@ -81,7 +78,6 @@
             @php
                 $kamarSaya = $sewaAktif->pengajuanSewa?->kamar;
             @endphp
-
 
             <div class="resident-room-info">
 
@@ -120,7 +116,6 @@
 
         @else
 
-
             <div class="resident-room-info">
 
                 <span class="resident-overline">INFORMASI KAMAR</span>
@@ -147,7 +142,6 @@
 
     </div>
 
-
     <div class="resident-dashboard-grid">
 
         <div class="resident-panel">
@@ -164,7 +158,6 @@
             @if($pengajuanSurveiTerbaru)
 
                 <div class="resident-activity">
-
 
                     <div class="activity-content">
 
@@ -253,7 +246,6 @@
 
     </div>
 
-
     <div class="resident-summary-grid">
 
         <div class="resident-panel">
@@ -331,7 +323,6 @@
                         </div>
 
                     @endif
-
 
                     <div>
 
@@ -417,7 +408,6 @@
             @endforelse
 
         </div>
-
 
     </div>
 

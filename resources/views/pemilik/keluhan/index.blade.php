@@ -1,19 +1,24 @@
 @extends('layouts.pemilik')
 
 @section('content')
+
     <div class="page-heading">
         <div>
             <h1>Manajemen Keluhan</h1>
-            <p>Kelola dan tindak lanjuti keluhan dari penghuni Kost Harmoni.</p>
+            <p>Kelola dan tindak lanjuti keluhan dari penghuni Kostify.</p>
         </div>
     </div>
 
     @if(session('success'))
-        <div class="alert-success">{{ session('success') }}</div>
+        <div class="alert-success">
+            {{ session('success') }}
+        </div>
     @endif
 
     @if(session('error'))
-        <div class="alert-danger">{{ session('error') }}</div>
+        <div class="alert-danger">
+            {{ session('error') }}
+        </div>
     @endif
 
     <div class="stats">
@@ -38,37 +43,39 @@
         </div>
     </div>
 
+    <form action="{{ route('pemilik.keluhan.index') }}" method="GET" class="complaint-filter-form">
+
+        <input type="text" name="q" value="{{ request('q') }}"
+            placeholder="Cari judul, nama penghuni, kategori, atau kamar...">
+
+        <select name="status">
+            <option value="">Semua Status</option>
+
+            <option value="menunggu" {{ request('status') == 'menunggu' ? 'selected' : '' }}>
+                Menunggu
+            </option>
+
+            <option value="diproses" {{ request('status') == 'diproses' ? 'selected' : '' }}>
+                Diproses
+            </option>
+
+            <option value="selesai" {{ request('status') == 'selesai' ? 'selected' : '' }}>
+                Selesai
+            </option>
+        </select>
+
+        <button type="submit" class="complaint-search-button">
+            Cari
+        </button>
+
+        <a href="{{ route('pemilik.keluhan.index') }}" class="complaint-reset-button">
+            Reset
+        </a>
+
+    </form>
+
     <div class="card">
-        <form action="{{ route('pemilik.keluhan.index') }}" method="GET" class="filter-form">
 
-            <input type="text" name="q" value="{{ request('q') }}"
-                placeholder="Cari judul, nama penghuni, kategori, atau kamar...">
-
-            <select name="status">
-                <option value="">Semua Status</option>
-
-                <option value="menunggu" {{ request('status') == 'menunggu' ? 'selected' : '' }}>
-                    Menunggu
-                </option>
-
-                <option value="diproses" {{ request('status') == 'diproses' ? 'selected' : '' }}>
-                    Diproses
-                </option>
-
-                <option value="selesai" {{ request('status') == 'selesai' ? 'selected' : '' }}>
-                    Selesai
-                </option>
-            </select>
-
-            <button type="submit" class="btn-green">Cari</button>
-
-            <a href="{{ route('pemilik.keluhan.index') }}" class="btn-secondary">
-                Reset
-            </a>
-        </form>
-    </div>
-
-    <div class="card">
         <div class="page-actions">
             <h3>Daftar Keluhan Penghuni</h3>
             <span>{{ $keluhans->total() }} keluhan</span>
@@ -91,19 +98,31 @@
                 <tbody>
                     @forelse($keluhans as $index => $keluhan)
                         <tr>
-                            <td>{{ $keluhans->firstItem() + $index }}</td>
+                            <td>
+                                {{ $keluhans->firstItem() + $index }}
+                            </td>
 
                             <td>
                                 <div class="complaint-info">
-                                    <strong>{{ $keluhan->judul }}</strong>
-                                    <small>{{ ucfirst($keluhan->kategori) }}</small>
+                                    <strong>
+                                        {{ $keluhan->judul }}
+                                    </strong>
+
+                                    <small>
+                                        {{ ucfirst($keluhan->kategori) }}
+                                    </small>
                                 </div>
                             </td>
 
                             <td>
                                 <div class="complaint-tenant">
-                                    <strong>{{ $keluhan->user->name ?? '-' }}</strong>
-                                    <small>{{ $keluhan->user->email ?? '-' }}</small>
+                                    <strong>
+                                        {{ $keluhan->user?->name ?? '-' }}
+                                    </strong>
+
+                                    <small>
+                                        {{ $keluhan->user?->email ?? '-' }}
+                                    </small>
                                 </div>
                             </td>
 
@@ -117,18 +136,19 @@
 
                             <td>
                                 <span class="badge status-{{ $keluhan->status_keluhan }}">
-                                    {{ ucfirst($keluhan->status_keluhan) }}
+                                    {{ ucfirst(str_replace('_', ' ', $keluhan->status_keluhan)) }}
                                 </span>
                             </td>
 
                             <td>
-                                <div class="action-links">
-                                    <a href="{{ route('pemilik.keluhan.show', $keluhan) }}">
+                                <div class="complaint-action-links">
+                                    <a href="{{ route('pemilik.keluhan.show', $keluhan) }}" class="complaint-btn-detail">
                                         Detail
                                     </a>
                                 </div>
                             </td>
                         </tr>
+
                     @empty
                         <tr>
                             <td colspan="7" class="text-center">
@@ -143,5 +163,7 @@
         <div class="pagination-wrapper">
             {{ $keluhans->links() }}
         </div>
+
     </div>
+
 @endsection
