@@ -1,8 +1,3 @@
-
-/* =========================================
-   KOSTIFY - RESIDENT SIDEBAR
-========================================= */
-
 .resident-sidebar {
     width: 255px;
     height: 100vh;
@@ -16,8 +11,6 @@
     overflow: hidden;
 }
 
-/* BRAND */
-
 .resident-brand {
     padding: 27px 30px 15px;
 }
@@ -29,8 +22,6 @@
     margin: 0;
 }
 
-/* PANEL LABEL */
-
 .resident-panel-label {
     color: #B7C7B1;
     font-size: 10px;
@@ -39,8 +30,6 @@
     padding: 0 30px;
     margin: 5px 0 25px;
 }
-
-/* MENU */
 
 .resident-menu {
     flex: 1;
@@ -97,8 +86,6 @@
     font-weight: 600;
 }
 
-/* PENGATURAN DAN LOGOUT */
-
 .resident-sidebar-bottom {
     padding: 12px 20px 24px;
     flex-shrink: 0;
@@ -117,15 +104,11 @@
     margin: 0;
 }
 
-/* MAIN CONTENT */
-
 .resident-main {
     margin-left: 255px;
     min-height: 100vh;
     padding: 30px 35px;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
     .resident-sidebar {
@@ -165,11 +148,6 @@
     }
 }
 
-
-/* =========================================
-   TOPBAR PENGHUNI - KOSTIFY
-========================================= */
-
 .resident-topbar {
     display: flex;
     justify-content: space-between;
@@ -183,7 +161,6 @@
     gap: 15px;
 }
 
-/* JUDUL TOPBAR */
 .resident-topbar-heading strong {
     color: #344B3A;
     font-size: 17px;
@@ -195,14 +172,12 @@
     font-size: 13px;
 }
 
-/* PROFIL PENGHUNI */
 .resident-topbar-profile {
     display: flex;
     align-items: center;
     gap: 13px;
 }
 
-/* FOTO PROFIL */
 .resident-topbar-avatar {
     width: 48px;
     height: 48px;
@@ -224,7 +199,6 @@
     object-fit: cover;
 }
 
-/* NAMA PENGHUNI */
 .resident-topbar-user strong {
     display: block;
     color: #344B3A;
@@ -238,7 +212,6 @@
     font-size: 12px;
 }
 
-/* RESPONSIVE */
 @media (max-width: 600px) {
     .resident-topbar {
         padding: 15px;

@@ -1,0 +1,1094 @@
+.resident-complaint-index-page,
+.resident-complaint-create-page,
+.resident-complaint-detail-page {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    min-width: 0;
+}
+
+.resident-complaint-index-page *,
+.resident-complaint-create-page *,
+.resident-complaint-detail-page * {
+    box-sizing: border-box;
+}
+
+.resident-complaint-index-page .room-page-heading,
+.resident-complaint-create-page .room-page-heading,
+.resident-complaint-detail-page .resident-complaint-detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin: 0;
+}
+
+.resident-complaint-index-page .room-page-heading h2,
+.resident-complaint-create-page .room-page-heading h2,
+.resident-complaint-detail-heading h2 {
+    margin: 0 0 5px;
+    color: #465139;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.resident-complaint-index-page .room-page-heading p,
+.resident-complaint-create-page .room-page-heading p,
+.resident-complaint-detail-heading p {
+    margin: 0;
+    color: #92998E;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resident-complaint-index-page .room-page-heading .resident-create-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 40px;
+    min-width: 125px;
+    padding: 0 19px;
+    margin: 0;
+    background: #596F48;
+    color: #FFFFFF;
+    border: 1px solid #596F48;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-index-page .room-page-heading .resident-create-button:hover {
+    background: #465B39;
+    border-color: #465B39;
+}
+
+.resident-complaint-create-page .room-page-heading .resident-reset-button,
+.resident-complaint-detail-page .resident-complaint-detail-heading .resident-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    min-height: 40px;
+    padding: 0 18px;
+    margin: 0;
+    background: #E9ECEF;
+    color: #626B3E;
+    border: 1px solid #E9ECEF;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-create-page .room-page-heading .resident-reset-button:hover,
+.resident-complaint-detail-page .resident-complaint-detail-heading .resident-reset-button:hover {
+    background: #DDE2D6;
+    color: #465139;
+}
+
+.resident-complaint-index-page .resident-alert-success,
+.resident-complaint-create-page .resident-alert-success {
+    margin: 0;
+}
+
+.resident-complaint-index-page .resident-alert-danger,
+.resident-complaint-create-page .resident-alert-danger {
+    margin: 0;
+}
+
+.resident-complaint-index-page .resident-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    margin: 0;
+}
+
+.resident-complaint-index-page .resident-stat-card {
+    min-width: 0;
+}
+
+.resident-complaint-index-page .complaint-filter-card {
+    width: 100%;
+    padding: 17px 20px;
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid #DCE5D5;
+    border-radius: 11px;
+}
+
+.resident-complaint-index-page .resident-complaint-filter {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(150px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+}
+
+.resident-complaint-index-page .resident-complaint-filter input,
+.resident-complaint-index-page .resident-complaint-filter select {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 13px;
+    background: #FFFFFF;
+    color: #465139;
+    border: 1px solid #E3E6D8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.resident-complaint-index-page .resident-complaint-filter input::placeholder {
+    color: #A0A596;
+}
+
+.resident-complaint-index-page .resident-complaint-filter input:focus,
+.resident-complaint-index-page .resident-complaint-filter select:focus {
+    border-color: #7B8450;
+    box-shadow: 0 0 0 3px rgba(123, 132, 80, 0.10);
+}
+
+.resident-complaint-index-page .resident-complaint-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    height: 42px;
+}
+
+.resident-complaint-index-page .resident-complaint-actions .resident-filter-button,
+.resident-complaint-index-page .resident-complaint-actions .resident-reset-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 42px;
+    min-height: 42px;
+    padding: 0 17px;
+    margin: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-index-page .resident-complaint-actions .resident-filter-button {
+    background: #596F48;
+    color: #FFFFFF;
+    border: 1px solid #596F48;
+}
+
+.resident-complaint-index-page .resident-complaint-actions .resident-filter-button:hover {
+    background: #465B39;
+}
+
+.resident-complaint-index-page .resident-complaint-actions .resident-reset-button {
+    background: #E9ECEF;
+    color: #626B3E;
+    border: 1px solid #E9ECEF;
+}
+
+.resident-complaint-index-page .resident-complaint-actions .resident-reset-button:hover {
+    background: #DDE2D6;
+}
+
+.resident-complaint-index-page .resident-section-heading {
+    margin: 0;
+}
+
+.resident-complaint-index-page .resident-complaint-list {
+    width: 100%;
+    padding: 17px 20px;
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid #DCE5D5;
+    border-radius: 11px;
+}
+
+.resident-complaint-index-page .resident-complaint-item {
+    padding: 15px 0;
+    margin: 0;
+    border-bottom: 1px solid #E9EDE3;
+}
+
+.resident-complaint-index-page .resident-complaint-item:first-child {
+    padding-top: 0;
+}
+
+.resident-complaint-index-page .resident-complaint-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.resident-complaint-index-page .resident-complaint-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.resident-complaint-index-page .resident-complaint-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.resident-complaint-index-page .resident-complaint-top h3 {
+    margin: 0 0 5px;
+    color: #465139;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.resident-complaint-index-page .resident-complaint-top small {
+    color: #92998E;
+    font-size: 10px;
+}
+
+.resident-complaint-index-page .resident-complaint-content > p {
+    margin: 10px 0 0;
+    color: #59634F;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.resident-complaint-index-page .resident-complaint-item .resident-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    padding: 6px 13px;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-complaint-index-page .status-menunggu {
+    background: #FFF3D6;
+    color: #98712C;
+}
+
+.resident-complaint-index-page .status-diproses {
+    background: #E5EDDF;
+    color: #526443;
+}
+
+.resident-complaint-index-page .status-selesai {
+    background: #E1F1E4;
+    color: #39734A;
+}
+
+.resident-complaint-index-page .resident-complaint-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 11px;
+}
+
+.resident-complaint-index-page .resident-complaint-footer small {
+    color: #92998E;
+    font-size: 10px;
+}
+
+.resident-complaint-index-page .resident-complaint-footer a {
+    color: #626B3E;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resident-complaint-index-page .resident-complaint-footer a:hover {
+    color: #35412F;
+    text-decoration: underline;
+}
+
+.resident-complaint-index-page .complaint-index-empty {
+    padding: 30px 18px;
+    background: #FAFBF8;
+    border: 1px dashed #DCE3D1;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.resident-complaint-index-page .complaint-index-empty h3 {
+    margin: 0 0 6px;
+    color: #465139;
+    font-size: 14px;
+}
+
+.resident-complaint-index-page .complaint-index-empty p {
+    margin: 0;
+    color: #92998E;
+    font-size: 11px;
+}
+
+.resident-complaint-create-page .resident-complaint-form-card {
+    width: 100%;
+    padding: 22px 25px;
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid #DCE5D5;
+    border-radius: 12px;
+}
+
+.resident-complaint-create-page .resident-complaint-form-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.resident-complaint-create-page .resident-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.resident-complaint-create-page .resident-form-group label {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resident-complaint-create-page .resident-form-group input:not([type="checkbox"]),
+.resident-complaint-create-page .resident-form-group select,
+.resident-complaint-create-page .resident-form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 13px;
+    background: #FFFFFF;
+    color: #465139;
+    border: 1px solid #E3E6D8;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-create-page .resident-form-group input:not([type="file"]),
+.resident-complaint-create-page .resident-form-group select {
+    height: 43px;
+}
+
+.resident-complaint-create-page .resident-form-group select {
+    cursor: pointer;
+}
+
+.resident-complaint-create-page .resident-form-group textarea {
+    min-height: 115px;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.resident-complaint-create-page .resident-form-group input::placeholder,
+.resident-complaint-create-page .resident-form-group textarea::placeholder {
+    color: #A0A596;
+    font-size: 11px;
+}
+
+.resident-complaint-create-page .resident-form-group input:focus,
+.resident-complaint-create-page .resident-form-group select:focus,
+.resident-complaint-create-page .resident-form-group textarea:focus {
+    border-color: #7B8450;
+    box-shadow: 0 0 0 3px rgba(123, 132, 80, 0.09);
+}
+
+.resident-complaint-create-page .resident-form-group > small {
+    color: #92998E;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.resident-complaint-create-page .resident-form-group input[type="file"] {
+    height: auto;
+    min-height: 43px;
+    padding: 9px 11px;
+    cursor: pointer;
+}
+
+.resident-complaint-create-page .resident-form-group input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+    margin-right: 9px;
+    background: #EEF0E5;
+    color: #626B3E;
+    border: 1px solid #E1E5D5;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resident-complaint-create-page .complaint-file-preview {
+    padding: 12px;
+    margin-top: 3px;
+    background: #F8F9F5;
+    border: 1px solid #E3E6D8;
+    border-radius: 9px;
+}
+
+.resident-complaint-create-page .complaint-file-preview img {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    max-height: 170px;
+    margin-bottom: 8px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.resident-complaint-create-page .complaint-file-preview p {
+    margin: 0;
+    color: #626B3E;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.resident-complaint-create-page .resident-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 5px 0 0;
+}
+
+.resident-complaint-create-page .resident-profile-actions .resident-reset-button,
+.resident-complaint-create-page .resident-profile-actions .resident-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 125px;
+    height: 42px;
+    padding: 0 18px;
+    margin: 0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-create-page .resident-profile-actions .resident-reset-button {
+    background: #E9ECEF;
+    color: #626B3E;
+    border: 1px solid #E9ECEF;
+}
+
+.resident-complaint-create-page .resident-profile-actions .resident-reset-button:hover {
+    background: #DDE2D6;
+}
+
+.resident-complaint-create-page .resident-profile-actions .resident-save-button {
+    background: #596F48;
+    color: #FFFFFF;
+    border: 1px solid #596F48;
+}
+
+.resident-complaint-create-page .resident-profile-actions .resident-save-button:hover {
+    background: #465B39;
+}
+
+.resident-complaint-detail-page {
+    gap: 18px;
+}
+
+.resident-complaint-detail-page .resident-complaint-detail-heading h2 {
+    font-size: 20px;
+}
+
+.resident-complaint-detail-page .resident-complaint-detail-heading p {
+    margin-top: 6px;
+    font-size: 13px;
+}
+
+.resident-complaint-detail-page .complaint-status-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    padding: 20px 24px;
+    background: #F1F3E9;
+    border: 1px solid #E1E6D6;
+    border-radius: 11px;
+}
+
+.resident-complaint-detail-page .complaint-status-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.resident-complaint-detail-page .complaint-status-content > span {
+    color: #7B8450;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.resident-complaint-detail-page .complaint-status-content h3 {
+    margin: 0;
+    color: #465139;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.resident-complaint-detail-page .complaint-status-content small {
+    color: #858B78;
+    font-size: 12px;
+}
+
+.resident-complaint-detail-page .complaint-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 90px;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-complaint-detail-page .complaint-status-badge.status-menunggu {
+    background: #FFF1D3;
+    color: #98712C;
+}
+
+.resident-complaint-detail-page .complaint-status-badge.status-diproses {
+    background: #E5EDDF;
+    color: #526443;
+}
+
+.resident-complaint-detail-page .complaint-status-badge.status-selesai {
+    background: #E1F1E4;
+    color: #39734A;
+}
+
+.resident-complaint-detail-page .resident-panel.complaint-detail-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 22px;
+    margin: 0;
+    background: #FFFFFF;
+    border: 1px solid #E3E8DC;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(53, 65, 47, 0.035);
+}
+
+.resident-complaint-detail-page .complaint-card-heading {
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #EDF0E8;
+}
+
+.resident-complaint-detail-page .complaint-card-heading h3 {
+    margin: 0;
+    color: #35402D;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.resident-complaint-detail-page .complaint-card-heading p {
+    margin: 5px 0 0;
+    color: #92998E;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.resident-complaint-detail-page .complaint-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.resident-complaint-detail-page .complaint-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    padding: 12px 14px;
+    background: #F8F9F5;
+    border: 1px solid #E9EDE3;
+    border-radius: 8px;
+}
+
+.resident-complaint-detail-page .complaint-info-item small {
+    color: #92998E;
+    font-size: 10px;
+}
+
+.resident-complaint-detail-page .complaint-info-item strong {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.resident-complaint-detail-page .complaint-description-box {
+    padding: 13px 15px;
+    margin-top: 12px;
+    background: #F1F3E9;
+    border: 1px solid #E5E9DC;
+    border-radius: 9px;
+}
+
+.resident-complaint-detail-page .complaint-description-box small {
+    display: block;
+    margin-bottom: 7px;
+    color: #858B78;
+    font-size: 10px;
+}
+
+.resident-complaint-detail-page .complaint-description-box p {
+    margin: 0;
+    color: #465139;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.resident-complaint-detail-page .complaint-detail-two-column {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+}
+
+.resident-complaint-detail-page .complaint-detail-two-column .complaint-detail-card {
+    height: 100%;
+}
+
+.resident-complaint-detail-page .complaint-attachment-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    flex: 1;
+}
+
+.resident-complaint-detail-page .complaint-attachment-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 180px;
+    padding: 10px;
+    overflow: hidden;
+    background: #F8F9F5;
+    border: 1px solid #E5E9DF;
+    border-radius: 9px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 160px;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: auto;
+    padding: 12px;
+    background: #F8F9F5;
+    border: 1px solid #E5E9DF;
+    border-radius: 9px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-info > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-info strong {
+    color: #465139;
+    font-size: 12px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-info small {
+    color: #92998E;
+    font-size: 11px;
+}
+
+.resident-complaint-detail-page .complaint-attachment-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 36px;
+    padding: 0 16px;
+    background: #596F48;
+    color: #FFFFFF;
+    border: 1px solid #596F48;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.resident-complaint-detail-page .complaint-attachment-button:hover {
+    background: #465B39;
+    border-color: #465B39;
+}
+
+.resident-complaint-detail-page .complaint-document-preview {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 13px;
+    background: #F8F9F5;
+    border: 1px solid #E5E9DF;
+    border-radius: 9px;
+}
+
+.resident-complaint-detail-page .complaint-document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 43px;
+    background: #FCE8E6;
+    color: #B34840;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resident-complaint-detail-page .complaint-document-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.resident-complaint-detail-page .complaint-document-text strong {
+    color: #465139;
+    font-size: 12px;
+}
+
+.resident-complaint-detail-page .complaint-document-text small {
+    color: #92998E;
+    font-size: 10px;
+}
+
+.resident-complaint-detail-page .complaint-empty-card {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+    padding: 22px 16px;
+    background: #FAFBF8;
+    border: 1px dashed #DCE3D1;
+    border-radius: 9px;
+    text-align: center;
+}
+
+.resident-complaint-detail-page .complaint-empty-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    margin-bottom: 9px;
+    background: #EEF0E5;
+    color: #7B8450;
+    border-radius: 50%;
+    font-size: 16px;
+}
+
+.resident-complaint-detail-page .complaint-empty-card strong {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.resident-complaint-detail-page .complaint-empty-card p {
+    max-width: 390px;
+    margin: 6px 0 0;
+    color: #92998E;
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+.resident-complaint-detail-page .complaint-response-card {
+    flex: 1;
+    width: 100%;
+    padding: 14px;
+    background: #F8F9F5;
+    border: 1px solid #E5E9DF;
+    border-radius: 9px;
+}
+
+.resident-complaint-detail-page .complaint-response-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #E5E9DF;
+}
+
+.resident-complaint-detail-page .complaint-response-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    background: #E5EAD9;
+    color: #626B3E;
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.resident-complaint-detail-page .complaint-response-identity {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.resident-complaint-detail-page .complaint-response-identity strong {
+    color: #465139;
+    font-size: 12px;
+}
+
+.resident-complaint-detail-page .complaint-response-identity small {
+    color: #92998E;
+    font-size: 10px;
+}
+
+.resident-complaint-detail-page .complaint-response-label {
+    padding: 6px 10px;
+    background: #E8EDDF;
+    color: #626B3E;
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-complaint-detail-page .complaint-response-message {
+    padding-top: 13px;
+}
+
+.resident-complaint-detail-page .complaint-response-message p {
+    margin: 0;
+    color: #59634F;
+    font-size: 11px;
+    line-height: 1.8;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.resident-complaint-detail-page .complaint-progress-card {
+    display: flex;
+    align-items: stretch;
+    gap: 13px;
+    width: 100%;
+    padding: 16px 18px;
+    margin: 0;
+    background: #F1F3E9;
+    border: 1px solid #E1E6D6;
+    border-radius: 10px;
+}
+
+.resident-complaint-detail-page .complaint-progress-indicator {
+    width: 4px;
+    flex-shrink: 0;
+    background: #7B8450;
+    border-radius: 10px;
+}
+
+.resident-complaint-detail-page .complaint-progress-card strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #465139;
+    font-size: 12px;
+}
+
+.resident-complaint-detail-page .complaint-progress-card p {
+    margin: 0;
+    color: #858B78;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.resident-complaint-detail-page .resident-detail-bottom {
+    margin: 0;
+    text-align: left;
+}
+
+.resident-complaint-detail-page .resident-back-link {
+    display: inline-flex;
+    align-items: center;
+    color: #626B3E;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.resident-complaint-detail-page .resident-back-link:hover {
+    color: #35412F;
+    text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+    .resident-complaint-index-page .resident-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resident-complaint-index-page .resident-complaint-filter {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .resident-complaint-index-page .resident-complaint-actions {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 700px) {
+    .resident-complaint-detail-page .complaint-detail-two-column {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .resident-complaint-index-page .room-page-heading,
+    .resident-complaint-create-page .room-page-heading,
+    .resident-complaint-detail-page .resident-complaint-detail-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 11px;
+    }
+
+    .resident-complaint-index-page .room-page-heading .resident-create-button {
+        width: 100%;
+    }
+
+    .resident-complaint-index-page {
+        gap: 13px;
+    }
+
+    .resident-complaint-index-page .resident-complaint-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .resident-complaint-index-page .resident-complaint-actions {
+        grid-column: auto;
+    }
+
+    .resident-complaint-index-page .resident-complaint-actions .resident-filter-button,
+    .resident-complaint-index-page .resident-complaint-actions .resident-reset-button {
+        flex: 1;
+    }
+
+    .resident-complaint-index-page .resident-complaint-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resident-complaint-index-page .resident-complaint-footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resident-complaint-create-page .resident-complaint-form-card {
+        padding: 15px;
+    }
+
+    .resident-complaint-create-page .resident-profile-actions {
+        display: grid;
+        grid-template-columns: 1fr 1.5fr;
+        gap: 10px;
+    }
+
+    .resident-complaint-create-page .resident-profile-actions .resident-reset-button,
+    .resident-complaint-create-page .resident-profile-actions .resident-save-button {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .resident-complaint-detail-page {
+        gap: 15px;
+    }
+
+    .resident-complaint-detail-page .complaint-status-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 17px;
+    }
+
+    .resident-complaint-detail-page .resident-panel.complaint-detail-card {
+        padding: 17px 15px;
+    }
+
+    .resident-complaint-detail-page .complaint-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .resident-complaint-detail-page .complaint-response-header {
+        flex-wrap: wrap;
+    }
+
+    .resident-complaint-detail-page .complaint-response-label {
+        margin-left: auto;
+    }
+
+    .resident-complaint-detail-page .complaint-response-card {
+        padding: 13px;
+    }
+
+    .resident-complaint-detail-page .complaint-progress-card {
+        padding: 14px;
+    }
+}

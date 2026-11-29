@@ -25,7 +25,6 @@
     align-items: center;
     gap: 20px;
     padding-bottom: 25px;
-    border-bottom: 1px solid #DCE7DC;
     margin-bottom: 25px;
 }
 
@@ -190,4 +189,9 @@
         width: 70px;
         height: 70px;
     }
+}
+
+.resident-profile-header,
+.resident-profile-actions {
+    border: none !important;
 }
