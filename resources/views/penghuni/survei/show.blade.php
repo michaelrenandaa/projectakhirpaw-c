@@ -123,23 +123,6 @@
 
                                 <div class="resident-facility-card">
 
-                                    @if($fasilitas->ikon)
-
-                                        <span class="resident-facility-icon">
-                                            {{ $fasilitas->ikon }}
-                                        </span>
-
-                                    @elseif($fasilitas->foto_fasilitas)
-
-                                        <img src="{{ asset('storage/' . $fasilitas->foto_fasilitas) }}"
-                                            alt="{{ $fasilitas->nama_fasilitas }}">
-
-                                    @else
-
-                                        <span class="resident-facility-icon">✓</span>
-
-                                    @endif
-
                                     <div>
                                         <strong>{{ $fasilitas->nama_fasilitas }}</strong>
 

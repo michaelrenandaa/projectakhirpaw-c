@@ -89,7 +89,7 @@
 
                         @if($pengumuman->is_pinned)
                             <span class="resident-pinned-badge">
-                                ★ Penting
+                                Penting
                             </span>
                         @endif
 
@@ -127,7 +127,7 @@
                             </small>
 
                             <a href="{{ route('penghuni.pengumuman.show', $pengumuman->id_pengumuman) }}">
-                                Baca Selengkapnya →
+                                Baca Selengkapnya
                             </a>
 
                         </div>

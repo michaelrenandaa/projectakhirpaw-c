@@ -14,7 +14,7 @@
             </div>
 
             <a href="{{ route('penghuni.pengumuman.index') }}" class="resident-reset-button">
-                ← Kembali
+                Kembali
             </a>
         </div>
 
@@ -28,7 +28,7 @@
 
                 @if($pengumuman->is_pinned)
                     <span class="resident-pinned-label">
-                        ★ Pengumuman Penting
+                        Pengumuman Penting
                     </span>
                 @endif
 
@@ -71,7 +71,7 @@
                 <span>Informasi Kostify</span>
 
                 <a href="{{ route('penghuni.pengumuman.index') }}">
-                    ← Kembali ke Daftar Pengumuman
+                    Kembali ke Daftar Pengumuman
                 </a>
 
             </div>

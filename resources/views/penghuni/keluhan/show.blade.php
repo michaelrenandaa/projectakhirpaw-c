@@ -14,7 +14,7 @@
             </div>
 
             <a href="{{ route('penghuni.keluhan.index') }}" class="resident-reset-button">
-                ← Kembali
+                Kembali
             </a>
         </div>
 
@@ -150,7 +150,6 @@
                 @else
 
                     <div class="complaint-empty-card">
-                        <div class="complaint-empty-symbol">—</div>
                         <strong>Tidak Ada Lampiran</strong>
                         <p>Tidak ada foto atau dokumen pendukung.</p>
                     </div>
@@ -171,8 +170,6 @@
                         <div class="complaint-response-card">
 
                             <div class="complaint-response-header">
-
-                                <div class="complaint-response-avatar">P</div>
 
                                 <div class="complaint-response-identity">
                                     <strong>
@@ -202,7 +199,6 @@
                 @else
 
                     <div class="complaint-empty-card">
-                        <div class="complaint-empty-symbol">✉</div>
                         <strong>Belum Ada Tanggapan</strong>
                         <p>
                             Pemilik kos belum memberikan tanggapan.
@@ -212,39 +208,6 @@
 
                 @endif
 
-            </div>
-
-        </div>
-
-        <div class="complaint-progress-card">
-
-            <div class="complaint-progress-indicator"></div>
-
-            <div>
-                @if($keluhan->status_keluhan === 'menunggu')
-
-                    <strong>Keluhan sedang menunggu pemeriksaan.</strong>
-                    <p>
-                        Keluhanmu sudah berhasil dikirim dan akan diperiksa
-                        oleh pemilik kos.
-                    </p>
-
-                @elseif($keluhan->status_keluhan === 'diproses')
-
-                    <strong>Keluhan sedang ditangani.</strong>
-                    <p>
-                        Pemilik kos sedang menindaklanjuti kendala yang kamu laporkan.
-                    </p>
-
-                @else
-
-                    <strong>Keluhan berhasil diselesaikan.</strong>
-                    <p>
-                        Keluhanmu telah ditangani oleh pemilik kos.
-                        Terima kasih telah menyampaikan laporan.
-                    </p>
-
-                @endif
             </div>
 
         </div>
