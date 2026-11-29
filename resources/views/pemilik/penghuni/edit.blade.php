@@ -4,7 +4,7 @@
     <div class="page-heading">
         <div>
             <h1>Edit Data Penghuni</h1>
-            <p>Perbarui informasi profil penghuni Kost Harmoni.</p>
+            <p>Perbarui informasi profil penghuni Kostify.</p>
         </div>
 
         <a href="{{ route('pemilik.penghuni.show', $penghuni->id) }}" class="btn-secondary">

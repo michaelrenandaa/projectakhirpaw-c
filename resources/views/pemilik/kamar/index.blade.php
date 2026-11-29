@@ -6,7 +6,7 @@
 
     <div class="page-heading">
         <h1>Manajemen Kamar</h1>
-        <p>Kelola informasi, fasilitas, harga, dan ketersediaan kamar Kost Harmoni.</p>
+        <p>Kelola informasi, fasilitas, harga, dan ketersediaan kamar Kostify.</p>
     </div>
 
     @if(session('success'))
@@ -114,11 +114,11 @@
                             <td>
                                 <div class="action-links">
 
-                                    <a href="{{ route('pemilik.kamar.show', $kamar->id_kamar) }}">
+                                    <a href="{{ route('pemilik.kamar.show', $kamar->id_kamar) }}" class="btn-detail">
                                         Detail
                                     </a>
 
-                                    <a href="{{ route('pemilik.kamar.edit', $kamar->id_kamar) }}">
+                                    <a href="{{ route('pemilik.kamar.edit', $kamar->id_kamar) }}" class="btn-edit">
                                         Edit
                                     </a>
 
@@ -128,7 +128,7 @@
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit" class="btn-danger">
+                                        <button type="submit" class="btn-delete">
                                             Hapus
                                         </button>
                                     </form>

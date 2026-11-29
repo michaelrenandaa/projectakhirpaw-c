@@ -8,7 +8,7 @@
         </div>
 
         <a href="{{ route('pemilik.pengumuman.create') }}" class="btn-green">
-            + Buat Pengumuman
+            Buat Pengumuman
         </a>
     </div>
 
@@ -42,44 +42,44 @@
         </div>
     </div>
 
-    <div class="card">
-        <form action="{{ route('pemilik.pengumuman.index') }}" method="GET" class="filter-form">
+    <form action="{{ route('pemilik.pengumuman.index') }}" method="GET" class="announcement-filter-form">
 
-            <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul atau isi pengumuman...">
+        <input type="text" name="q" value="{{ request('q') }}" placeholder="Cari judul atau isi pengumuman...">
 
-            <select name="status">
-                <option value="">Semua Status</option>
+        <select name="status">
+            <option value="">Semua Status</option>
 
-                <option value="dipublikasikan" {{ request('status') == 'dipublikasikan' ? 'selected' : '' }}>
-                    Dipublikasikan
+            <option value="dipublikasikan" {{ request('status') == 'dipublikasikan' ? 'selected' : '' }}>
+                Dipublikasikan
+            </option>
+
+            <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>
+                Draft
+            </option>
+
+            <option value="diarsipkan" {{ request('status') == 'diarsipkan' ? 'selected' : '' }}>
+                Diarsipkan
+            </option>
+        </select>
+
+        <select name="kategori">
+            <option value="">Semua Kategori</option>
+
+            @foreach($kategoris as $kategori)
+                <option value="{{ $kategori }}" {{ request('kategori') == $kategori ? 'selected' : '' }}>
+                    {{ ucfirst($kategori) }}
                 </option>
+            @endforeach
+        </select>
 
-                <option value="draft" {{ request('status') == 'draft' ? 'selected' : '' }}>
-                    Draft
-                </option>
+        <button type="submit" class="announcement-search-button">
+            Cari
+        </button>
 
-                <option value="diarsipkan" {{ request('status') == 'diarsipkan' ? 'selected' : '' }}>
-                    Diarsipkan
-                </option>
-            </select>
-
-            <select name="kategori">
-                <option value="">Semua Kategori</option>
-
-                @foreach($kategoris as $kategori)
-                    <option value="{{ $kategori }}" {{ request('kategori') == $kategori ? 'selected' : '' }}>
-                        {{ ucfirst($kategori) }}
-                    </option>
-                @endforeach
-            </select>
-
-            <button type="submit" class="btn-green">Cari</button>
-
-            <a href="{{ route('pemilik.pengumuman.index') }}" class="btn-secondary">
-                Reset
-            </a>
-        </form>
-    </div>
+        <a href="{{ route('pemilik.pengumuman.index') }}" class="announcement-reset-button">
+            Reset
+        </a>
+    </form>
 
     <div class="card">
         <div class="page-actions">
@@ -105,7 +105,9 @@
                 <tbody>
                     @forelse($pengumumans as $index => $pengumuman)
                                 <tr>
-                                    <td>{{ $pengumumans->firstItem() + $index }}</td>
+                                    <td>
+                                        {{ $pengumumans->firstItem() + $index }}
+                                    </td>
 
                                     <td>
                                         <div class="announcement-info">
@@ -120,7 +122,6 @@
 
                                             <div>
                                                 <strong>{{ $pengumuman->judul }}</strong>
-
                                                 <small>
                                                     {{ \Illuminate\Support\Str::limit($pengumuman->isi, 65) }}
                                                 </small>
@@ -128,9 +129,13 @@
                                         </div>
                                     </td>
 
-                                    <td>{{ ucfirst($pengumuman->kategori) }}</td>
+                                    <td>
+                                        {{ ucfirst($pengumuman->kategori) }}
+                                    </td>
 
-                                    <td>{{ $pengumuman->pembuat->name ?? '-' }}</td>
+                                    <td>
+                                        {{ $pengumuman->pembuat?->name ?? '-' }}
+                                    </td>
 
                                     <td>
                                         {{ $pengumuman->tanggal_publish
@@ -140,7 +145,7 @@
 
                                     <td>
                                         <span class="badge status-{{ $pengumuman->status_pengumuman }}">
-                                            {{ ucfirst($pengumuman->status_pengumuman) }}
+                                            {{ ucfirst(str_replace('_', ' ', $pengumuman->status_pengumuman)) }}
                                         </span>
                                     </td>
 
@@ -153,12 +158,13 @@
                                     </td>
 
                                     <td>
-                                        <div class="action-links">
-                                            <a href="{{ route('pemilik.pengumuman.show', $pengumuman) }}">
+                                        <div class="announcement-action-links">
+                                            <a href="{{ route('pemilik.pengumuman.show', $pengumuman) }}"
+                                                class="announcement-btn-detail">
                                                 Detail
                                             </a>
 
-                                            <a href="{{ route('pemilik.pengumuman.edit', $pengumuman) }}">
+                                            <a href="{{ route('pemilik.pengumuman.edit', $pengumuman) }}" class="announcement-btn-edit">
                                                 Edit
                                             </a>
 
@@ -167,7 +173,7 @@
                                                 @csrf
                                                 @method('DELETE')
 
-                                                <button type="submit" class="delete-link">
+                                                <button type="submit" class="announcement-btn-delete">
                                                     Hapus
                                                 </button>
                                             </form>

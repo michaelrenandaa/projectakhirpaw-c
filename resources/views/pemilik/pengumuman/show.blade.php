@@ -1,6 +1,7 @@
 @extends('layouts.pemilik')
 
 @section('content')
+
     <div class="page-heading">
         <div>
             <h1>Detail Pengumuman</h1>
@@ -19,13 +20,16 @@
     </div>
 
     @if(session('success'))
-        <div class="alert-success">{{ session('success') }}</div>
+        <div class="alert-success">
+            {{ session('success') }}
+        </div>
     @endif
 
     <div class="card">
         <div class="announcement-status-heading">
             <div>
                 <h3>Status Pengumuman</h3>
+
                 <p>
                     {{ $pengumuman->is_pinned
         ? 'Pengumuman ini ditandai sebagai informasi penting.'
@@ -35,11 +39,13 @@
 
             <div class="announcement-badges">
                 <span class="badge status-{{ $pengumuman->status_pengumuman }}">
-                    {{ ucfirst($pengumuman->status_pengumuman) }}
+                    {{ ucfirst(str_replace('_', ' ', $pengumuman->status_pengumuman)) }}
                 </span>
 
                 @if($pengumuman->is_pinned)
-                    <span class="pinned-label">Disematkan</span>
+                    <span class="pinned-label">
+                        Disematkan
+                    </span>
                 @endif
             </div>
         </div>
@@ -47,8 +53,12 @@
 
     <div class="card">
         <div class="announcement-detail">
+
             <div class="announcement-detail-meta">
-                <span>{{ ucfirst($pengumuman->kategori) }}</span>
+                <span>
+                    {{ ucfirst($pengumuman->kategori) }}
+                </span>
+
                 <span>
                     {{ $pengumuman->tanggal_publish
         ? \Carbon\Carbon::parse($pengumuman->tanggal_publish)->format('d F Y')
@@ -60,9 +70,14 @@
 
             <div class="announcement-author">
                 Dibuat oleh
-                <strong>{{ $pengumuman->pembuat->name ?? '-' }}</strong>
+
+                <strong>
+                    {{ $pengumuman->pembuat?->name ?? '-' }}
+                </strong>
+
                 <span>•</span>
-                {{ $pengumuman->created_at?->format('d/m/Y H:i') }}
+
+                {{ $pengumuman->created_at?->format('d/m/Y H:i') ?? '-' }}
             </div>
 
             @if($pengumuman->gambar)
@@ -74,23 +89,27 @@
             <div class="announcement-detail-content">
                 {{ $pengumuman->isi }}
             </div>
+
         </div>
     </div>
 
     <div class="card">
         <h3>Informasi Publikasi</h3>
 
-        <div class="detail-grid">
+        <div class="announcement-publication-grid">
+
             <div>
                 <small>Status</small>
                 <strong>
-                    {{ ucfirst($pengumuman->status_pengumuman) }}
+                    {{ ucfirst(str_replace('_', ' ', $pengumuman->status_pengumuman)) }}
                 </strong>
             </div>
 
             <div>
                 <small>Kategori</small>
-                <strong>{{ ucfirst($pengumuman->kategori) }}</strong>
+                <strong>
+                    {{ ucfirst($pengumuman->kategori) }}
+                </strong>
             </div>
 
             <div>
@@ -118,8 +137,12 @@
 
             <div>
                 <small>Pengumuman Disematkan</small>
-                <strong>{{ $pengumuman->is_pinned ? 'Ya' : 'Tidak' }}</strong>
+                <strong>
+                    {{ $pengumuman->is_pinned ? 'Ya' : 'Tidak' }}
+                </strong>
             </div>
+
         </div>
     </div>
+
 @endsection

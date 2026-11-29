@@ -4,9 +4,12 @@
 
 @section('content')
 
+
     <div class="page-heading">
-        <h1>Detail Fasilitas</h1>
-        <p>Informasi lengkap fasilitas Kost Harmoni.</p>
+        <div>
+            <h1>Detail Fasilitas</h1>
+            <p>Informasi lengkap fasilitas Kostify.</p>
+        </div>
     </div>
 
     @if(session('success'))
@@ -21,15 +24,14 @@
         </div>
     @endif
 
-    <div class="page-actions">
+    <div class="page-actions facility-page-actions">
+
         <div>
             <h3>{{ $fasilitas->nama_fasilitas }}</h3>
-            <p style="font-size:12px;color:#888;margin-top:5px;">
-                Detail informasi fasilitas.
-            </p>
+            <p>Detail informasi fasilitas.</p>
         </div>
 
-        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <div class="facility-header-buttons">
 
             <a href="{{ route('pemilik.fasilitas.index') }}" class="btn-secondary">
                 Kembali
@@ -40,182 +42,213 @@
             </a>
 
         </div>
+
     </div>
 
-    <div class="detail-grid">
 
-        <div class="form-card">
+    <div class="facility-detail-page">
 
-            <h3 style="margin-bottom:18px;">Foto Fasilitas</h3>
+        <div class="facility-detail-top">
 
-            @if($fasilitas->foto_fasilitas)
 
-                <img src="{{ asset('storage/' . $fasilitas->foto_fasilitas) }}" alt="{{ $fasilitas->nama_fasilitas }}"
-                    class="detail-image">
+            <div class="facility-detail-card">
+
+                <h3>Foto Fasilitas</h3>
+
+                @if($fasilitas->foto_fasilitas)
+
+                    <div class="facility-detail-photo-wrapper">
+
+                        <img src="{{ asset('storage/' . $fasilitas->foto_fasilitas) }}" alt="{{ $fasilitas->nama_fasilitas }}"
+                            class="facility-detail-photo">
+
+                    </div>
+
+                @else
+
+                    <div class="facility-photo-placeholder">
+
+                        <small>
+                            {{ $fasilitas->nama_fasilitas }}
+                        </small>
+                    </div>
+
+                @endif
+
+            </div>
+
+            <div class="facility-detail-card">
+
+                <h3>Informasi Fasilitas</h3>
+
+                <div class="facility-info-grid">
+
+                    <div class="facility-info-item">
+                        <small>Nama Fasilitas</small>
+                        <strong class="facility-name">
+                            {{ $fasilitas->nama_fasilitas }}
+                        </strong>
+                    </div>
+
+                    <div class="facility-info-item">
+                        <small>Kategori</small>
+                        <strong>
+                            {{ $fasilitas->kategori }}
+                        </strong>
+                    </div>
+
+                    <div class="facility-info-item">
+                        <small>Ikon</small>
+                        <strong>
+                            {{ $fasilitas->ikon ?: 'Tidak ada ikon' }}
+                        </strong>
+                    </div>
+
+                    <div class="facility-info-item">
+                        <small>Status Fasilitas</small>
+
+                        <div>
+                            <span class="badge status-{{ $fasilitas->status_fasilitas }}">
+                                {{ ucfirst(str_replace('_', ' ', $fasilitas->status_fasilitas)) }}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="facility-info-item">
+                        <small>Jumlah Kamar yang Menggunakan</small>
+                        <strong class="facility-room-count">
+                            {{ $fasilitas->kamars->count() }} Kamar
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="facility-detail-card">
+
+            <h3>Deskripsi Fasilitas</h3>
+
+            <p class="facility-description">
+                {{ $fasilitas->deskripsi ?: 'Belum ada deskripsi fasilitas.' }}
+            </p>
+
+        </div>
+
+
+        <div class="facility-detail-card">
+
+            <div class="facility-room-heading">
+                <div>
+                    <h3>Kamar yang Menggunakan Fasilitas Ini</h3>
+                    <p>
+                        Daftar kamar yang telah menggunakan fasilitas ini.
+                    </p>
+                </div>
+
+                <span class="facility-room-total">
+                    {{ $fasilitas->kamars->count() }} Kamar
+                </span>
+            </div>
+
+            @if($fasilitas->kamars->isNotEmpty())
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nomor Kamar</th>
+                                <th>Harga Sewa</th>
+                                <th>Status Kamar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach($fasilitas->kamars as $kamar)
+
+                                <tr>
+
+                                    <td>
+                                        {{ $loop->iteration }}
+                                    </td>
+
+                                    <td>
+                                        <strong>
+                                            {{ $kamar->nomor_kamar }}
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        Rp{{ number_format($kamar->harga_per_bulan, 0, ',', '.') }}
+                                    </td>
+
+                                    <td>
+                                        <span class="badge status-{{ $kamar->status_kamar }}">
+                                            {{ ucfirst(str_replace('_', ' ', $kamar->status_kamar)) }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <a href="{{ route('pemilik.kamar.show', $kamar->id_kamar) }}"
+                                            class="facility-room-detail-btn">
+                                            Detail Kamar
+                                        </a>
+                                    </td>
+
+                                </tr>
+
+                            @endforeach
+
+                        </tbody>
+
+                    </table>
+
+                </div>
 
             @else
 
-                <div style="
-                        height:250px;
-                        background:#EAF0E8;
-                        border-radius:12px;
-                        display:flex;
-                        align-items:center;
-                        justify-content:center;
-                        font-size:60px;
-                        color:#879B82;
-                    ">
-                    {{ $fasilitas->ikon ?: '◇' }}
+                <div class="facility-room-empty">
+                    <p>
+                        Fasilitas ini belum dihubungkan dengan kamar mana pun.
+                    </p>
                 </div>
 
             @endif
 
         </div>
 
-        <div class="form-card">
 
-            <h3 style="margin-bottom:20px;">Informasi Fasilitas</h3>
-
-            <div style="margin-bottom:20px;">
-                <small style="color:#888;">Nama Fasilitas</small>
-                <h2 style="font-size:23px;margin-top:5px;">
-                    {{ $fasilitas->nama_fasilitas }}
-                </h2>
-            </div>
-
-            <div style="margin-bottom:20px;">
-                <small style="color:#888;">Kategori</small>
-                <p style="margin-top:5px;">
-                    {{ $fasilitas->kategori }}
-                </p>
-            </div>
-
-            <div style="margin-bottom:20px;">
-                <small style="color:#888;">Ikon</small>
-                <p style="margin-top:5px;">
-                    {{ $fasilitas->ikon ?: 'Tidak ada ikon' }}
-                </p>
-            </div>
-
-            <div style="margin-bottom:20px;">
-                <small style="color:#888;">Status Fasilitas</small>
-                <p style="margin-top:8px;">
-                    <span class="badge status-{{ $fasilitas->status_fasilitas }}">
-                        {{ ucfirst(str_replace('_', ' ', $fasilitas->status_fasilitas)) }}
-                    </span>
-                </p>
-            </div>
+        <div class="facility-detail-card facility-delete-card">
 
             <div>
-                <small style="color:#888;">Jumlah Kamar yang Menggunakan</small>
-                <h2 style="font-size:23px;margin-top:5px;color:#879B82;">
-                    {{ $fasilitas->kamars->count() }} Kamar
-                </h2>
-            </div>
+                <h3>Hapus Fasilitas</h3>
 
-        </div>
-
-    </div>
-
-    <div class="form-card">
-
-        <h3 style="margin-bottom:15px;">Deskripsi Fasilitas</h3>
-
-        <p style="font-size:13px;color:#777;line-height:1.8;">
-            {{ $fasilitas->deskripsi ?: 'Belum ada deskripsi fasilitas.' }}
-        </p>
-
-    </div>
-
-    <div class="form-card">
-
-        <h3 style="margin-bottom:18px;">
-            Kamar yang Menggunakan Fasilitas Ini
-        </h3>
-
-        @if($fasilitas->kamars->isNotEmpty())
-
-            <div class="table-wrapper">
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Nomor Kamar</th>
-                            <th>Harga Sewa</th>
-                            <th>Status Kamar</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-
-                        @foreach($fasilitas->kamars as $kamar)
-
-                            <tr>
-                                <td>{{ $loop->iteration }}</td>
-
-                                <td>
-                                    <strong>{{ $kamar->nomor_kamar }}</strong>
-                                </td>
-
-                                <td>
-                                    Rp{{ number_format($kamar->harga_per_bulan, 0, ',', '.') }}
-                                </td>
-
-                                <td>
-                                    <span class="badge status-{{ $kamar->status_kamar }}">
-                                        {{ ucfirst($kamar->status_kamar) }}
-                                    </span>
-                                </td>
-
-                                <td>
-                                    <a href="{{ route('pemilik.kamar.show', $kamar->id_kamar) }}"
-                                        style="color:#667F63;text-decoration:none;font-size:12px;font-weight:600;">
-                                        Detail Kamar
-                                    </a>
-                                </td>
-                            </tr>
-
-                        @endforeach
-
-                    </tbody>
-                </table>
-
-            </div>
-
-        @else
-
-            <div style="text-align:center;padding:30px;color:#888;">
-                <div style="font-size:35px;margin-bottom:10px;">◇</div>
-                <p style="font-size:13px;">
-                    Fasilitas ini belum dihubungkan dengan kamar mana pun.
+                <p>
+                    Fasilitas yang masih digunakan oleh kamar tidak dapat dihapus.
                 </p>
             </div>
 
-        @endif
+            <form action="{{ route('pemilik.fasilitas.destroy', $fasilitas->id_fasilitas) }}" method="POST"
+                onsubmit="return confirm('Yakin ingin menghapus fasilitas ini?')">
 
-    </div>
+                @csrf
+                @method('DELETE')
 
-    <div class="form-card">
+                <button type="submit" class="btn-danger">
+                    Hapus Fasilitas
+                </button>
 
-        <h3 style="color:#B83232;margin-bottom:10px;">
-            Hapus Fasilitas
-        </h3>
+            </form>
 
-        <p style="font-size:12px;color:#888;margin-bottom:18px;">
-            Fasilitas yang masih digunakan oleh kamar tidak dapat dihapus.
-        </p>
-
-        <form action="{{ route('pemilik.fasilitas.destroy', $fasilitas->id_fasilitas) }}" method="POST"
-            onsubmit="return confirm('Yakin ingin menghapus fasilitas ini?')">
-            @csrf
-            @method('DELETE')
-
-            <button type="submit" class="btn-danger">
-                Hapus Fasilitas
-            </button>
-        </form>
+        </div>
 
     </div>
 

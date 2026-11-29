@@ -43,7 +43,6 @@
                     class="{{ request()->routeIs('penghuni.pengajuan-sewa.*') ? 'active' : '' }}">
                     Pengajuan Sewa
                 </a>
-
                 <a href="{{ route('penghuni.informasi-kamar') }}"
                     class="{{ request()->routeIs('penghuni.informasi-kamar') ? 'active' : '' }}">
                     Informasi Kamar

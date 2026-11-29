@@ -90,7 +90,7 @@
                 <div>
                     <strong>Dashboard</strong>
                     <br>
-                    <small>Panel Pengelolaan Kost Harmoni</small>
+                    <small>Panel Pengelolaan Kostify</small>
                 </div>
 
                 <div class="profile">

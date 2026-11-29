@@ -5,124 +5,123 @@
 
 @section('content')
 
-    <div class="room-page-heading">
-        <div>
-            <h2>Sampaikan Keluhan</h2>
-            <p>Ceritakan kendala yang kamu alami agar dapat ditindaklanjuti pemilik kos.</p>
+    <div class="resident-complaint-create-page">
+
+        <div class="room-page-heading">
+            <div>
+                <h2>Sampaikan Keluhan</h2>
+                <p>Ceritakan kendala yang kamu alami agar dapat ditindaklanjuti pemilik kos.</p>
+            </div>
+
+            <a href="{{ route('penghuni.keluhan.index') }}" class="resident-reset-button">
+                Kembali
+            </a>
         </div>
 
-        <a href="{{ route('penghuni.keluhan.index') }}" class="resident-reset-button">
-            ← Kembali
-        </a>
-    </div>
-
-    @if($errors->any())
-        <div class="resident-alert-danger">
-            <strong>Periksa kembali data yang dimasukkan:</strong>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
-
-    <div class="resident-panel resident-complaint-form-card">
-
-        <form action="{{ route('penghuni.keluhan.store') }}" method="POST" enctype="multipart/form-data">
-            @csrf
-
-            <div class="resident-form-group">
-                <label for="judul">Judul Keluhan</label>
-
-                <input type="text" name="judul" id="judul" value="{{ old('judul') }}"
-                    placeholder="Contoh: AC kamar tidak berfungsi" maxlength="255" required>
+        @if($errors->any())
+            <div class="resident-alert-danger">
+                <strong>Periksa kembali data yang dimasukkan:</strong>
+                <ul>
+                    @foreach($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
             </div>
+        @endif
 
-            <div class="resident-form-group">
-                <label for="kategori">Kategori Keluhan</label>
+        <div class="resident-panel resident-complaint-form-card">
 
-                <select name="kategori" id="kategori" required>
-                    <option value="">Pilih kategori keluhan</option>
+            <form action="{{ route('penghuni.keluhan.store') }}" method="POST" enctype="multipart/form-data">
 
-                    <option value="Fasilitas" {{ old('kategori') == 'Fasilitas' ? 'selected' : '' }}>
-                        Fasilitas
-                    </option>
+                @csrf
 
-                    <option value="Kebersihan" {{ old('kategori') == 'Kebersihan' ? 'selected' : '' }}>
-                        Kebersihan
-                    </option>
+                <div class="resident-form-group">
+                    <label for="judul">Judul Keluhan</label>
 
-                    <option value="Keamanan" {{ old('kategori') == 'Keamanan' ? 'selected' : '' }}>
-                        Keamanan
-                    </option>
-
-                    <option value="Air dan Listrik" {{ old('kategori') == 'Air dan Listrik' ? 'selected' : '' }}>
-                        Air dan Listrik
-                    </option>
-
-                    <option value="Lingkungan" {{ old('kategori') == 'Lingkungan' ? 'selected' : '' }}>
-                        Lingkungan
-                    </option>
-
-                    <option value="Lainnya" {{ old('kategori') == 'Lainnya' ? 'selected' : '' }}>
-                        Lainnya
-                    </option>
-                </select>
-            </div>
-
-            <div class="resident-form-group">
-                <label for="deskripsi">Deskripsi Keluhan</label>
-
-                <textarea name="deskripsi" id="deskripsi" rows="6" maxlength="3000"
-                    placeholder="Jelaskan secara detail kendala yang kamu alami..."
-                    required>{{ old('deskripsi') }}</textarea>
-
-                <small>
-                    Maksimal 3.000 karakter. Jelaskan masalah agar pemilik kos
-                    lebih mudah memahami keluhanmu.
-                </small>
-            </div>
-
-            <div class="resident-form-group">
-                <label for="lampiran">Lampiran (Opsional)</label>
-
-                <input type="file" name="lampiran" id="lampiran" accept=".jpg,.jpeg,.png,.webp,.pdf">
-
-                <small>
-                    Format JPG, JPEG, PNG, WEBP, atau PDF.
-                    Ukuran maksimal 2 MB.
-                </small>
-
-                <div id="lampiranPreview" class="complaint-file-preview" style="display:none;">
-
-                    <img id="lampiranImage" src="" alt="Preview lampiran" style="display:none;">
-
-                    <p id="lampiranFileName"></p>
+                    <input type="text" name="judul" id="judul" value="{{ old('judul') }}"
+                        placeholder="Contoh: AC kamar tidak berfungsi" maxlength="255" required>
                 </div>
-            </div>
 
-            <div class="complaint-information">
-                <strong>Informasi</strong>
-                <p>
-                    Setelah keluhan dikirim, status awal akan menjadi
-                    <strong>Menunggu</strong>. Pemilik kos akan memeriksa
-                    dan menindaklanjuti keluhan yang kamu sampaikan.
-                </p>
-            </div>
+                <div class="resident-form-group">
+                    <label for="kategori">Kategori Keluhan</label>
 
-            <div class="resident-profile-actions">
-                <a href="{{ route('penghuni.keluhan.index') }}" class="resident-reset-button">
-                    Batal
-                </a>
+                    <select name="kategori" id="kategori" required>
+                        <option value="">Pilih kategori keluhan</option>
 
-                <button type="submit" class="resident-save-button"
-                    onclick="return confirm('Apakah kamu yakin ingin mengirim keluhan ini?')">
-                    Kirim Keluhan
-                </button>
-            </div>
+                        <option value="Fasilitas" {{ old('kategori') == 'Fasilitas' ? 'selected' : '' }}>
+                            Fasilitas
+                        </option>
 
-        </form>
+                        <option value="Kebersihan" {{ old('kategori') == 'Kebersihan' ? 'selected' : '' }}>
+                            Kebersihan
+                        </option>
+
+                        <option value="Keamanan" {{ old('kategori') == 'Keamanan' ? 'selected' : '' }}>
+                            Keamanan
+                        </option>
+
+                        <option value="Air dan Listrik" {{ old('kategori') == 'Air dan Listrik' ? 'selected' : '' }}>
+                            Air dan Listrik
+                        </option>
+
+                        <option value="Lingkungan" {{ old('kategori') == 'Lingkungan' ? 'selected' : '' }}>
+                            Lingkungan
+                        </option>
+
+                        <option value="Lainnya" {{ old('kategori') == 'Lainnya' ? 'selected' : '' }}>
+                            Lainnya
+                        </option>
+                    </select>
+                </div>
+
+                <div class="resident-form-group">
+                    <label for="deskripsi">Deskripsi Keluhan</label>
+
+                    <textarea name="deskripsi" id="deskripsi" rows="5" maxlength="3000"
+                        placeholder="Jelaskan secara detail kendala yang kamu alami..."
+                        required>{{ old('deskripsi') }}</textarea>
+
+                    <small>
+                        Maksimal 3.000 karakter. Jelaskan masalah agar pemilik kos
+                        lebih mudah memahami keluhanmu.
+                    </small>
+                </div>
+
+                <div class="resident-form-group">
+                    <label for="lampiran">Lampiran (Opsional)</label>
+
+                    <input type="file" name="lampiran" id="lampiran" accept=".jpg,.jpeg,.png,.webp,.pdf">
+
+                    <small>
+                        Format JPG, JPEG, PNG, WEBP, atau PDF.
+                        Ukuran maksimal 2 MB.
+                    </small>
+
+                    <div id="lampiranPreview" class="complaint-file-preview" style="display:none;">
+
+                        <img id="lampiranImage" src="" alt="Preview lampiran" style="display:none;">
+
+                        <p id="lampiranFileName"></p>
+
+                    </div>
+                </div>
+
+                <div class="resident-profile-actions">
+
+                    <a href="{{ route('penghuni.keluhan.index') }}" class="resident-reset-button">
+                        Batal
+                    </a>
+
+                    <button type="submit" class="resident-save-button"
+                        onclick="return confirm('Apakah kamu yakin ingin mengirim keluhan ini?')">
+                        Kirim Keluhan
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
 
     </div>
 

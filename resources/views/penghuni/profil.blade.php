@@ -47,7 +47,7 @@
             <div class="resident-profile-identity">
                 <h3>{{ $penghuni->name }}</h3>
                 <p>{{ $penghuni->email }}</p>
-                <span>Penghuni Kost Harmoni</span>
+                <span>Penghuni Kostify</span>
             </div>
         </div>
 
