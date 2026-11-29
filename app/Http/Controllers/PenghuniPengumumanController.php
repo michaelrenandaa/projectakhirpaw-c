@@ -23,7 +23,6 @@ class PenghuniPengumumanController extends Controller
         $query = $this->pengumumanTerbit()
             ->with('pembuat');
 
-        // Pencarian judul dan isi
         if ($request->filled('q')) {
             $keyword = $request->q;
 
@@ -33,7 +32,6 @@ class PenghuniPengumumanController extends Controller
             });
         }
 
-        // Filter kategori
         if ($request->filled('kategori')) {
             $query->where('kategori', $request->kategori);
         }

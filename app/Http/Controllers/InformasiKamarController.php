@@ -11,6 +11,15 @@ class InformasiKamarController extends Controller
     {
         $user = auth()->user();
 
+        Sewa::where('status_sewa', 'menunggu_mulai')
+            ->whereDate('tanggal_mulai', '<=', today())
+            ->whereHas('pengajuanSewa', function ($query) use ($user) {
+                $query->where('id_user', $user->id);
+            })
+            ->update([
+                'status_sewa' => 'aktif'
+            ]);
+
         $riwayatSewa = Sewa::with([
             'pengajuanSewa.kamar.fasilitas',
         ])
