@@ -279,7 +279,6 @@
                     @empty
 
                         <div class="invoice-history-empty">
-                            <div class="invoice-history-empty-icon">—</div>
 
                             <strong>Belum Ada Transaksi</strong>
 

@@ -30,7 +30,7 @@
         </div>
 
         <a href="{{ route('pemilik.kamar.create') }}" class="btn-green">
-            + Tambah Kamar
+            Tambah Kamar
         </a>
     </div>
 
