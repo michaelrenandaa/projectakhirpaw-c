@@ -110,14 +110,14 @@ class AuthController extends Controller
             ->with('success', 'Registrasi berhasil! Silakan login.');
     }
 
-public function logout(Request $request)
-{
-    auth()->logout();
+    public function logout(Request $request)
+    {
+        auth()->logout();
 
-    $request->session()->invalidate();
-    $request->session()->regenerateToken();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
-    return redirect()->route('beranda')
-        ->with('success', 'Berhasil logout. Sampai jumpa!');
-}
+        return redirect()->route('beranda')
+            ->with('success', 'Berhasil logout. Sampai jumpa!');
+    }
 }
