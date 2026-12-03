@@ -1,0 +1,1286 @@
+.resident-bill-index-page,
+.resident-invoice-detail-page {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.resident-bill-index-page *,
+.resident-invoice-detail-page * {
+    box-sizing: border-box;
+}
+
+.resident-bill-index-page {
+    gap: 18px;
+}
+
+.resident-bill-index-page .room-page-heading {
+    margin: 0;
+}
+
+.resident-bill-index-page .room-page-heading h2 {
+    margin: 0 0 5px;
+    color: #465139;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.resident-bill-index-page .room-page-heading p {
+    margin: 0;
+    color: #92998e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resident-bill-index-page .bill-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+
+.resident-bill-index-page .bill-stat-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+
+    min-width: 0;
+    min-height: 100px;
+    padding: 18px 20px;
+
+    background: #ffffff;
+    border: 1px solid #e1e7d9;
+    border-radius: 11px;
+}
+
+.resident-bill-index-page .bill-stat-card span {
+    color: #92998e;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.resident-bill-index-page .bill-stat-card h2 {
+    margin: 0;
+    color: #465139;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.resident-bill-index-page .bill-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 0;
+}
+
+.resident-bill-index-page .bill-section-heading h3 {
+    margin: 0;
+    color: #35402d;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.resident-bill-index-page .bill-section-heading p {
+    margin: 5px 0 0;
+    color: #92998e;
+    font-size: 11px;
+}
+
+.resident-bill-index-page .bill-section-heading > span {
+    flex-shrink: 0;
+    padding: 7px 12px;
+
+    background: #eef0e5;
+    color: #626b3e;
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-bill-index-page .bill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+}
+
+.resident-bill-index-page .bill-card {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: 19px 21px;
+
+    background: #ffffff;
+    border: 1px solid #e1e7d9;
+    border-radius: 11px;
+
+    box-shadow: 0 2px 8px rgba(53, 65, 47, 0.025);
+    transition: 0.2s ease;
+}
+
+.resident-bill-index-page .bill-card:hover {
+    border-color: #d4ddc9;
+    box-shadow: 0 4px 12px rgba(53, 65, 47, 0.04);
+}
+
+.resident-bill-index-page .bill-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding-bottom: 13px;
+    border-bottom: 1px solid #edf0e8;
+}
+
+.resident-bill-index-page .bill-card-code {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.resident-bill-index-page .bill-overline {
+    color: #8a906f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.resident-bill-index-page .bill-card-code h3 {
+    margin: 0;
+    color: #35412f;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.resident-bill-index-page .bill-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    min-width: 78px;
+    padding: 7px 12px;
+
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-bill-index-page .bill-status-badge.status-lunas {
+    background: #e3efe0;
+    color: #39734a;
+}
+
+.resident-bill-index-page .bill-status-badge.status-belum_dibayar,
+.resident-bill-index-page .bill-status-badge.status-menunggu_verifikasi {
+    background: #fff2d8;
+    color: #98712c;
+}
+
+.resident-bill-index-page .bill-status-badge.status-terlambat {
+    background: #fce8e6;
+    color: #b34840;
+}
+
+.resident-bill-index-page .bill-status-badge.status-dibatalkan {
+    background: #eceee9;
+    color: #737b6d;
+}
+
+.resident-bill-index-page .bill-information-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    padding: 15px 0;
+}
+
+.resident-bill-index-page .bill-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.resident-bill-index-page .bill-information-item small {
+    color: #92998e;
+    font-size: 10px;
+}
+
+.resident-bill-index-page .bill-information-item strong {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.resident-bill-index-page .bill-payment-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    padding: 13px 15px;
+
+    background: #f7f8f3;
+    border: 1px solid #e8ebe1;
+    border-radius: 9px;
+}
+
+.resident-bill-index-page .bill-payment-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.resident-bill-index-page .bill-payment-item small {
+    color: #92998e;
+    font-size: 10px;
+}
+
+.resident-bill-index-page .bill-payment-item strong {
+    color: #465139;
+    font-size: 13px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.resident-bill-index-page .bill-payment-item .bill-paid {
+    color: #39734a;
+}
+
+.resident-bill-index-page .bill-payment-item .bill-remaining {
+    color: #626b3e;
+}
+
+.resident-bill-index-page .bill-pending-information {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 10px;
+    padding: 10px 13px;
+
+    background: #fff8e9;
+    border: 1px solid #f1e4c7;
+    border-radius: 8px;
+}
+
+.resident-bill-index-page .bill-pending-information span {
+    color: #98712c;
+    font-size: 10px;
+}
+
+.resident-bill-index-page .bill-pending-information strong {
+    color: #98712c;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: right;
+}
+
+.resident-bill-index-page .bill-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 13px;
+    padding-top: 12px;
+
+    border-top: 1px solid #edf0e8;
+}
+
+.resident-bill-index-page .bill-published-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.resident-bill-index-page .bill-published-date small {
+    color: #92998e;
+    font-size: 10px;
+}
+
+.resident-bill-index-page .bill-published-date strong {
+    color: #626b3e;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.resident-bill-index-page .bill-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 115px;
+    min-height: 36px;
+    padding: 0 15px;
+
+    background: #596f48;
+    color: #ffffff;
+
+    border: 1px solid #596f48;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.resident-bill-index-page .bill-detail-button:hover {
+    background: #465b39;
+    border-color: #465b39;
+    color: #ffffff;
+}
+
+.resident-bill-index-page .bill-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 35px 20px;
+
+    background: #ffffff;
+    border: 1px dashed #dce3d1;
+    border-radius: 11px;
+
+    text-align: center;
+}
+
+.resident-bill-index-page .bill-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    margin-bottom: 11px;
+
+    background: #eef0e5;
+    color: #7b8450;
+    border-radius: 50%;
+    font-size: 18px;
+}
+
+.resident-bill-index-page .bill-empty-state strong {
+    color: #465139;
+    font-size: 13px;
+}
+
+.resident-bill-index-page .bill-empty-state p {
+    margin: 6px 0 0;
+    color: #92998e;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.resident-bill-index-page .bill-pagination {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2px;
+}
+
+.resident-invoice-detail-page {
+    gap: 16px;
+}
+
+.resident-invoice-detail-page .room-page-heading {
+    margin: 0;
+}
+
+.resident-invoice-detail-page .room-page-heading h2 {
+    margin: 0 0 5px;
+    color: #465139;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .room-page-heading p {
+    margin: 0;
+    color: #92998e;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.resident-invoice-detail-page .resident-alert-success,
+.resident-invoice-detail-page .resident-alert-danger {
+    padding: 13px 16px;
+    margin: 0;
+    border-radius: 9px;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+.resident-invoice-detail-page .resident-alert-success {
+    background: #e7f2e5;
+    border: 1px solid #d5e7d1;
+    color: #39734a;
+}
+
+.resident-invoice-detail-page .resident-alert-danger {
+    background: #fcebe8;
+    border: 1px solid #f3d7d2;
+    color: #b34840;
+}
+
+.resident-invoice-detail-page .resident-alert-danger ul {
+    margin: 6px 0 0 18px;
+}
+
+.resident-invoice-detail-page .invoice-status-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+    padding: 17px 20px;
+    margin: 0;
+
+    background: #f0f2e8;
+    border: 1px solid #e1e6d6;
+    border-radius: 11px;
+}
+
+.resident-invoice-detail-page .invoice-status-main {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.resident-invoice-detail-page .invoice-overline {
+    color: #7b8450;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.resident-invoice-detail-page .invoice-status-main h3 {
+    margin: 0;
+    color: #465139;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .invoice-status-main small {
+    color: #858b78;
+    font-size: 11px;
+}
+
+.resident-invoice-detail-page .invoice-status-badge {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+
+    min-width: 80px;
+    padding: 7px 13px;
+
+    border-radius: 50px;
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-invoice-detail-page .invoice-status-badge.status-lunas,
+.resident-invoice-detail-page .invoice-status-badge.status-berhasil {
+    background: #e3efe0;
+    color: #39734a;
+}
+
+.resident-invoice-detail-page .invoice-status-badge.status-belum_dibayar,
+.resident-invoice-detail-page .invoice-status-badge.status-menunggu_verifikasi {
+    background: #fff2d8;
+    color: #98712c;
+}
+
+.resident-invoice-detail-page .invoice-status-badge.status-terlambat,
+.resident-invoice-detail-page .invoice-status-badge.status-ditolak {
+    background: #fce8e6;
+    color: #b34840;
+}
+
+.resident-invoice-detail-page .invoice-status-badge.status-dibatalkan {
+    background: #eceee9;
+    color: #737b6d;
+}
+
+.resident-invoice-detail-page .resident-panel.invoice-section-card {
+    width: 100%;
+    min-width: 0;
+    padding: 20px 22px;
+    margin: 0;
+
+    background: #ffffff;
+    border: 1px solid #e1e7d9;
+    border-radius: 11px;
+
+    box-shadow: 0 2px 8px rgba(53, 65, 47, 0.025);
+}
+
+.resident-invoice-detail-page .invoice-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+
+    border-bottom: 1px solid #edf0e8;
+}
+
+.resident-invoice-detail-page .invoice-section-heading h3 {
+    margin: 0;
+    color: #35402d;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .invoice-section-heading p {
+    margin: 5px 0 0;
+    color: #92998e;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.resident-invoice-detail-page .invoice-detail-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.resident-invoice-detail-page .invoice-detail-info-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 0;
+    min-height: 60px;
+    padding: 11px 13px;
+
+    background: #fafbf8;
+    border: 1px solid #edf0e8;
+    border-radius: 8px;
+}
+
+.resident-invoice-detail-page .invoice-detail-info-item small {
+    color: #92998e;
+    font-size: 10px;
+}
+
+.resident-invoice-detail-page .invoice-detail-info-item strong {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.resident-invoice-detail-page .invoice-description {
+    padding: 12px 14px;
+    margin-top: 12px;
+
+    background: #f1f3e9;
+    border: 1px solid #e5e9dc;
+    border-radius: 8px;
+}
+
+.resident-invoice-detail-page .invoice-description small {
+    color: #858b78;
+    font-size: 10px;
+}
+
+.resident-invoice-detail-page .invoice-description p {
+    margin: 6px 0 0;
+    color: #59634f;
+    font-size: 11px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.resident-invoice-detail-page .invoice-summary-history-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: 14px;
+    width: 100%;
+}
+
+.resident-invoice-detail-page
+    .invoice-summary-history-grid
+    .invoice-section-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    height: 100%;
+    padding: 18px;
+    margin: 0;
+}
+
+.resident-invoice-detail-page .invoice-summary-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.resident-invoice-detail-page .invoice-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+
+    padding: 11px 0;
+    border-bottom: 1px solid #e9ede3;
+}
+
+.resident-invoice-detail-page .invoice-summary-row:first-child {
+    padding-top: 0;
+}
+
+.resident-invoice-detail-page .invoice-summary-row span {
+    color: #858b78;
+    font-size: 11px;
+}
+
+.resident-invoice-detail-page .invoice-summary-row strong {
+    color: #465139;
+    font-size: 11px;
+    font-weight: 600;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.resident-invoice-detail-page .invoice-summary-row .invoice-summary-paid {
+    color: #39734a;
+}
+
+.resident-invoice-detail-page .invoice-summary-row .invoice-summary-pending {
+    color: #98712c;
+}
+
+.resident-invoice-detail-page .invoice-remaining-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+
+    padding: 13px;
+    margin-top: 13px;
+
+    background: #f0f2e8;
+    border: 1px solid #e1e6d6;
+    border-radius: 9px;
+}
+
+.resident-invoice-detail-page .invoice-remaining-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.resident-invoice-detail-page .invoice-remaining-card span {
+    color: #465139;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.resident-invoice-detail-page .invoice-remaining-card small {
+    color: #858b78;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.resident-invoice-detail-page .invoice-remaining-card > strong {
+    color: #465139;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .invoice-history-title {
+    margin-bottom: 13px;
+}
+
+.resident-invoice-detail-page .invoice-history-title > span {
+    flex-shrink: 0;
+    padding: 6px 11px;
+
+    background: #eef0e5;
+    color: #626b3e;
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-invoice-detail-page .invoice-history-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    flex: 1;
+}
+
+.resident-invoice-detail-page .invoice-history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+
+    background: #fafbf8;
+    border: 1px solid #e8ebe1;
+    border-radius: 9px;
+}
+
+.resident-invoice-detail-page .invoice-history-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.resident-invoice-detail-page .invoice-history-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+
+    background: #e8eddf;
+    color: #626b3e;
+    border-radius: 8px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .invoice-history-information {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.resident-invoice-detail-page .invoice-history-information > strong {
+    color: #465139;
+    font-size: 11px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.resident-invoice-detail-page .invoice-history-information small {
+    color: #92998e;
+    font-size: 10px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.resident-invoice-detail-page
+    .invoice-history-information
+    .payment-rejection-text {
+    color: #b34840;
+}
+
+.resident-invoice-detail-page .invoice-history-side {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+
+    width: 100%;
+    padding-top: 10px;
+
+    border-top: 1px solid #e8ebe1;
+}
+
+.resident-invoice-detail-page .invoice-history-amount {
+    color: #465139;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.resident-invoice-detail-page .invoice-history-side .resident-status-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 6px 11px;
+    border-radius: 50px;
+
+    font-size: 10px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.resident-invoice-detail-page .invoice-history-side .status-berhasil {
+    background: #e3efe0;
+    color: #39734a;
+}
+
+.resident-invoice-detail-page
+    .invoice-history-side
+    .status-menunggu_verifikasi {
+    background: #fff2d8;
+    color: #98712c;
+}
+
+.resident-invoice-detail-page .invoice-history-side .status-ditolak {
+    background: #fce8e6;
+    color: #b34840;
+}
+
+.resident-invoice-detail-page .invoice-history-side .payment-proof-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 33px;
+    padding: 0 13px;
+
+    background: #596f48;
+    color: #ffffff;
+    border: 1px solid #596f48;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.resident-invoice-detail-page .invoice-history-side .payment-proof-link:hover {
+    background: #465b39;
+    border-color: #465b39;
+    color: #ffffff;
+}
+
+.resident-invoice-detail-page .invoice-history-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+
+    min-height: 140px;
+    padding: 18px;
+
+    background: #fafbf8;
+    border: 1px dashed #dce3d1;
+    border-radius: 9px;
+
+    text-align: center;
+}
+
+.resident-invoice-detail-page .invoice-history-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+    margin-bottom: 9px;
+
+    background: #eef0e5;
+    color: #7b8450;
+    border-radius: 50%;
+}
+
+.resident-invoice-detail-page .invoice-history-empty strong {
+    color: #465139;
+    font-size: 11px;
+}
+
+.resident-invoice-detail-page .invoice-history-empty p {
+    margin: 6px 0 0;
+    color: #92998e;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.resident-invoice-detail-page .resident-payment-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 18px;
+}
+
+.resident-invoice-detail-page .resident-payment-form .resident-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    margin: 0;
+}
+
+.resident-invoice-detail-page .invoice-form-note {
+    grid-column: 1 / -1;
+}
+
+.resident-invoice-detail-page .resident-form-group label {
+    color: #465139;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.resident-invoice-detail-page .resident-payment-form input,
+.resident-invoice-detail-page .resident-payment-form select,
+.resident-invoice-detail-page .resident-payment-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    padding: 10px 13px;
+
+    background: #ffffff;
+    color: #465139;
+    border: 1px solid #e3e6d8;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.resident-invoice-detail-page .resident-payment-form textarea {
+    min-height: 95px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.resident-invoice-detail-page .resident-payment-form input:focus,
+.resident-invoice-detail-page .resident-payment-form select:focus,
+.resident-invoice-detail-page .resident-payment-form textarea:focus {
+    border-color: #7b8450;
+    box-shadow: 0 0 0 3px rgba(123, 132, 80, 0.1);
+}
+
+.resident-invoice-detail-page .resident-payment-form input::placeholder,
+.resident-invoice-detail-page .resident-payment-form textarea::placeholder {
+    color: #a0a596;
+}
+
+.resident-invoice-detail-page
+    .resident-payment-form
+    .resident-form-group
+    > small {
+    color: #92998e;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.resident-invoice-detail-page .resident-payment-form input[type="file"] {
+    min-height: 43px;
+    padding: 7px 9px;
+    background: #f8f9f5;
+    font-size: 11px;
+}
+
+.resident-invoice-detail-page
+    .resident-payment-form
+    input[type="file"]::file-selector-button {
+    padding: 7px 12px;
+    margin-right: 9px;
+
+    background: #e8eddf;
+    color: #526443;
+    border: none;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.resident-invoice-detail-page .payment-proof-preview {
+    padding: 10px;
+    margin-top: 5px;
+
+    background: #f8f9f5;
+    border: 1px solid #e5e9de;
+    border-radius: 9px;
+}
+
+.resident-invoice-detail-page .payment-proof-preview img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    max-height: 240px;
+    object-fit: contain;
+    border-radius: 7px;
+}
+
+.resident-invoice-detail-page .resident-payment-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+
+    margin-top: 18px;
+    padding-top: 14px;
+
+    border-top: 1px solid #edf0e8;
+}
+
+.resident-invoice-detail-page .resident-payment-actions .resident-save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 155px;
+    min-height: 40px;
+    padding: 0 20px;
+
+    background: #596f48;
+    color: #ffffff;
+    border: 1px solid #596f48;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.resident-invoice-detail-page
+    .resident-payment-actions
+    .resident-save-button:hover {
+    background: #465b39;
+    border-color: #465b39;
+}
+
+.resident-invoice-detail-page .invoice-back-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    margin: 0;
+}
+
+.resident-invoice-detail-page .invoice-back-wrapper .resident-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 40px;
+    padding: 0 18px;
+    margin: 0;
+
+    background: #e9ecef;
+    color: #626b3e;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: 0.2s ease;
+}
+
+.resident-invoice-detail-page .invoice-back-wrapper .resident-back-link:hover {
+    background: #dde2d6;
+    border-color: #dde2d6;
+    color: #465139;
+}
+
+@media (max-width: 1000px) {
+    .resident-bill-index-page .bill-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .resident-invoice-detail-page .invoice-summary-history-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .resident-invoice-detail-page
+        .invoice-summary-history-grid
+        .invoice-section-card {
+        height: auto;
+    }
+}
+
+@media (max-width: 600px) {
+    .resident-bill-index-page {
+        gap: 15px;
+    }
+
+    .resident-bill-index-page .bill-stats-grid {
+        gap: 9px;
+    }
+
+    .resident-bill-index-page .bill-stat-card {
+        min-height: 85px;
+        padding: 13px;
+    }
+
+    .resident-bill-index-page .bill-stat-card span {
+        font-size: 10px;
+    }
+
+    .resident-bill-index-page .bill-stat-card h2 {
+        font-size: 21px;
+    }
+
+    .resident-bill-index-page .bill-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .resident-bill-index-page .bill-card {
+        padding: 15px;
+    }
+
+    .resident-bill-index-page .bill-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .resident-bill-index-page .bill-information-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .resident-bill-index-page .bill-payment-summary {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .resident-bill-index-page .bill-payment-item {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .resident-bill-index-page .bill-payment-item strong {
+        font-size: 12px;
+        text-align: right;
+    }
+
+    .resident-bill-index-page .bill-pending-information {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .resident-bill-index-page .bill-pending-information strong {
+        text-align: left;
+    }
+
+    .resident-bill-index-page .bill-card-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .resident-bill-index-page .bill-detail-button {
+        width: 100%;
+    }
+
+    .resident-invoice-detail-page {
+        gap: 13px;
+    }
+
+    .resident-invoice-detail-page .invoice-status-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 11px;
+        padding: 16px;
+    }
+
+    .resident-invoice-detail-page .resident-panel.invoice-section-card {
+        padding: 16px 14px;
+    }
+
+    .resident-invoice-detail-page .invoice-detail-info-grid {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .resident-invoice-detail-page .invoice-summary-history-grid {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .resident-invoice-detail-page
+        .invoice-summary-history-grid
+        .invoice-section-card {
+        padding: 15px 13px;
+    }
+
+    .resident-invoice-detail-page .invoice-summary-row {
+        gap: 8px;
+    }
+
+    .resident-invoice-detail-page .invoice-summary-row span,
+    .resident-invoice-detail-page .invoice-summary-row strong {
+        font-size: 10px;
+    }
+
+    .resident-invoice-detail-page .resident-payment-form {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .resident-invoice-detail-page .invoice-form-note {
+        grid-column: auto;
+    }
+
+    .resident-invoice-detail-page .resident-payment-actions {
+        justify-content: stretch;
+    }
+
+    .resident-invoice-detail-page
+        .resident-payment-actions
+        .resident-save-button {
+        width: 100%;
+    }
+
+    .resident-invoice-detail-page .invoice-history-item {
+        padding: 11px;
+    }
+
+    .resident-invoice-detail-page .invoice-history-side {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .resident-invoice-detail-page .invoice-history-side .payment-proof-link {
+        width: 100%;
+    }
+
+    .resident-invoice-detail-page .invoice-back-wrapper .resident-back-link {
+        width: 100%;
+    }
+}

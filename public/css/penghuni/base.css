@@ -1,0 +1,29 @@
+:root {
+    --primary: #879B82;
+    --dark-green: #344B3A;
+    --sidebar-color: #344B3A;
+    --cream: #F5F7F2;
+    --light-green: #E8EFE4;
+    --text: #344B3A;
+    --muted: #82917D;
+    --white: #FFFFFF;
+    --border: #DCE5D6;
+    --accent: #879B82;
+    --accent-hover: #344B3A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+.resident-wrapper {
+    min-height: 100vh;
+}

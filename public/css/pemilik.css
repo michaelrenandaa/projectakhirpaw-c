@@ -1,0 +1,14 @@
+@import url('./pemilik/base.css');
+@import url('./pemilik/layout.css');
+@import url('./pemilik/components.css');
+@import url('./pemilik/dashboard.css');
+@import url('./pemilik/kamar.css');
+@import url('./pemilik/fasilitas.css');
+@import url('./pemilik/penghuni.css');
+@import url('./pemilik/pengajuan-survei.css');
+@import url('./pemilik/pengajuan-sewa.css');
+@import url('./pemilik/pembayaran.css');
+@import url('./pemilik/pengumuman.css');
+@import url('./pemilik/keluhan.css');
+@import url('./pemilik/pengaturan-akun.css');
+@import url('./pemilik/responsive.css');
